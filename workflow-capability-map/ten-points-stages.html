@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Agent in 10 points, by stage</title><style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#1f2430;background:#f6f7f9}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 24px 80px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 24px}
+header>div:first-child{flex:1 1 460px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:#4b5263;margin:0 0 4px;max-width:860px}
+.note{color:#7a8194;font-size:13px;margin:0;max-width:860px}
+.links{display:flex;gap:8px;white-space:nowrap;flex-wrap:wrap}
+.lang{white-space:nowrap;font-size:14px;color:#2f5fd0;text-decoration:none;border:1px solid #cfd6e6;border-radius:6px;padding:5px 12px;background:#fff}
+h2{font-size:16px;margin:28px 0 10px}
+.g3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.box{background:#fff;border:1px solid #e1e5ee;border-radius:10px;padding:14px 16px}
+.box p{margin:0}
+.st{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.s1 .st{color:#94640a}.s2 .st{color:#a6470b}.s3 .st{color:#2748a8}.s4 .st{color:#1c7a3e}
+.s1{border-top:3px solid #e9b949}.s2{border-top:3px solid #ef9a5b}.s3{border-top:3px solid #6f8fe8}.s4{border-top:3px solid #55b77a}
+.stn{font-weight:600;margin:1px 0 2px}
+.stl{font-size:13px;color:#7a8194;margin-bottom:8px}
+.leg{font-size:13px;color:#4b5263;margin:0;padding:0;list-style:none}
+.leg li{margin:5px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box h3{margin:0 0 6px;font-size:14px}
+.box ul.pl{margin:0;padding-left:18px;font-size:14px;color:#4b5263}.box ul.pl li{margin:5px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.k-doc{background:#eef1f7;color:#3d4660}.k-mix{background:#fdf0d2;color:#94640a}.k-prop{background:#fde3cf;color:#a6470b}
+.i-p{background:#fde3cf;color:#a6470b}.i-s{background:#e4ecff;color:#2748a8}
+.jump{font-size:13px;color:#7a8194;margin:0 0 14px}
+.jump a{color:#2f5fd0;text-decoration:none;margin-right:10px;white-space:nowrap}
+.pt{background:#fff;border:1px solid #e1e5ee;border-radius:10px;padding:16px 14px;margin-bottom:18px}
+.pt h3{margin:0 0 6px;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:#1f2430;color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.what{color:#4b5263;margin:0 0 14px 38px;max-width:900px}
+.col{border:1px solid #e1e5ee;border-radius:8px;padding:11px 12px;background:#fcfcfd;display:flex;flex-direction:column;font-size:14px}
+.colh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.col ul.it{margin:0;padding-left:17px}
+.col ul.it li{margin:0 0 7px}
+.col ul.it{font-size:13.5px;color:#4b5263}
+table.ft{width:100%;border-collapse:collapse}
+table.ft th{text-align:left;font-size:11.5px;font-weight:600;color:#7a8194;padding:4px 6px 4px 0;border-bottom:1px solid #e1e5ee;white-space:nowrap}
+table.ft td{padding:7px 6px 7px 0;border-bottom:1px solid #eef0f5;vertical-align:top}
+table.ft th:last-child,table.ft td:last-child{padding-right:0;text-align:center;width:68px;white-space:nowrap;font-weight:600}
+table.ft td.y{color:#1c7a3e}table.ft td.n{color:#b12a2a}
+.lbl{font-size:12px;font-weight:600;color:#7a8194;margin:10px 0 3px}
+.exm{color:#4b5263;margin:0;font-size:13.5px}
+.caps{margin-top:10px;line-height:1.9}
+.chip{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:5px;background:#eef1f7;color:#5a637a;margin:0 4px 0 0;text-decoration:none;white-space:normal}
+.chip:hover{background:#e4ecff;color:#2748a8}
+.oq{background:#fff8e6;border:1px solid #f3e2b3;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:13px}
+.oq b{font-size:12px;color:#94640a}
+.oq ul{margin:3px 0 0;padding-left:17px;color:#4b5263}.oq li{margin:3px 0}
+.pt:target{outline:2px solid #ffe45c}
+mark{background:#ffe45c;color:inherit;border-radius:2px;cursor:pointer;padding:1px 0}
+#hlbtn{position:absolute;z-index:9;background:#1f2430;color:#fff;border:0;border-radius:6px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#hlclr{position:fixed;right:16px;bottom:16px;z-index:9;background:#fff;color:#4b5263;border:1px solid #cfd6e6;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hltip{font-size:13px;color:#7a8194;margin:6px 0 0}
+table.why{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.why th{text-align:left;font-size:12px;font-weight:600;color:#7a8194;padding:6px 10px 6px 0;border-bottom:1px solid #e1e5ee}
+table.why td{padding:8px 10px 8px 0;border-bottom:1px solid #eef0f5;vertical-align:top;color:#4b5263}
+table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
+.out{font-size:14px;color:#4b5263;margin-top:10px}
+</style></head><body><div class="wrap">
+<header><div><h1>Growth Agent in 10 points, by stage</h1><p class="sub">Each of the 10 points laid out as four stages. The later the stage, the more complete and the more intelligent the feature. Each column is a table of the product features new at that stage, and whether each one exists in the product today.</p><p class="note">Sources: the ten-points page (Sherry’s latest decisions) and the stage plan in “Growth Agent view: Workflow status and capability gaps” (2026-12-18, section 5). Where the two disagree, the ten-points page wins. The document has three stages; here its one-shop pilot is split in two: stage 1 has no AI, and stage 2 (the pilot with part of the agent added) is a proposal. Stages 3 and 4 were renamed by Sherry (“+2 pilot shops” and “Multi-shop Beta”); their content is unchanged and still follows the document’s Beta and GA plans. Small grey labels are the underlying abilities; each links to its row in the capability map.</p><p class="hltip">Highlight: select any text and press “Highlight”. Click a highlight to remove it. Highlights are kept in this browser.</p></div>
+<div class="links"><a class="lang" href="ten-points.html">10 points</a><a class="lang" href="index.html">Capability map</a><a class="lang" href="features.html">Features for Nick</a><a class="lang" href="ten-points-stages-zh.html">中文</a></div></header>
+<h2>What the agent as a whole can do at each stage</h2><div class="g3">
+<div class="box s1"><div class="st">Stage 1</div><div class="stn">One-shop pilot, no AI</div><div class="stl">Three Autopilots, built only with what Workflow can already do.</div><p>One shop, three Autopilots, no AI. They are built with what Workflow can already do, and the owner can change them himself. Templated messages go out by themselves to clients who clearly agreed; staff answer the replies; results are counted by hand.</p></div>
+<div class="box s2"><div class="st">Stage 2</div><div class="stn">One-shop pilot, with the agent</div><div class="stl">The same shop, with part of the agent’s abilities added. Chat starts here but is limited: the agent can only do what the interface already offers. The document has no such stage.</div><p>Still one shop, now with part of the agent on top of the three Autopilots. The owner can talk to it, within limits: it can only set what the interface already offers. Inside those limits it drafts changes, writes the wording, answers simple replies and reports the results. The MoeGo team still checks behind it.</p></div>
+<div class="box s3"><div class="st">Stage 3</div><div class="stn">+2 pilot shops</div><div class="stl">Two more pilot shops. The content of this column is still what the document plans for its multi-shop Beta.</div><p>Several shops, several Autopilots. What the team checked by hand is now enforced by the system: a preview before switching on, shop-wide rules across every system, a stop button and the full floor; a reply stops the flow and reaches staff with its context; extra bookings are measured automatically.</p></div>
+<div class="box s4"><div class="st">Stage 4</div><div class="stn">Multi-shop Beta</div><div class="stl">The full, most intelligent version. The content of this column is what the document plans for its full release (GA).</div><p>The full agent. It knows each pet’s own rhythm and remembers what each client said, offers times that are really free, carries a reply through to a booking, and reacts when the shop changes something.</p></div>
+</div>
+<div class="two" style="margin-top:12px"><div class="box"><h3>How to read the marks</h3><ul class="leg">
+<li><span class="tag k-doc">From the sources</span> everything in the cell comes from the document or the ten-points page.</li>
+<li><span class="tag k-mix">Partly proposed</span> the lines tagged “Proposed” are a suggested split written for this page; the rest comes from the sources.</li>
+<li><span class="tag k-prop">Proposed, not in the document</span> neither source says what this stage holds for this point; the whole cell is a suggestion.</li>
+<li><span class="tag i-s">Sherry’s decision</span> a decision on the ten-points page that replaces what the document planned.</li></ul></div>
+<div class="box"><h3>Where Sherry’s decisions replace the document’s plan</h3><ul class="pl"><li>Stage 1: the document plans one shop and one situation. Sherry’s decision: three Autopilots, built with what Workflow can already do, which the owner can change himself, and no AI.</li><li>Point 9: the document has a person confirm every send in stage 1 and adds a per-client approval queue in its Beta stage (stage 3 here). The ten-points page removed both: messages go out directly from stage 1 (by Workflow itself in stage 1, written by the AI from stage 2). This page follows the ten-points page.</li><li>Point 7: the ten-points page makes “the AI carries on the conversation” the goal, but does not say from which stage. The document has staff answering until its GA stage (stage 4 here). This page proposes a first step in stage 2 (the AI answers simple questions, staff do the rest) and lists the timing as an open question under stage 1.</li></ul></div></div>
+<h2>Stage 1’s three Autopilots, chosen from Nick’s shop <span class="tag k-prop">Proposed, not in the document</span></h2><div class="box s1"><p style="color:#4b5263">Nick’s agent has four Autopilots. Stage 1 takes the three that answer a problem found in his own data and that Workflow can already run without AI. The choice is proposed, from the findings in the Nick demo data (December 14, 2026).</p><table class="why"><thead><tr><th>Autopilot</th><th>In Nick’s shop</th><th>What stage 1 can do with Workflow today</th><th>What it cannot do yet</th></tr></thead><tbody>
+<tr><td>Win back lapsed clients</td><td>260 of last year’s regulars stopped coming. 741 clients are lapsed now: 364 can be reached by text, 34 by email only, 343 by neither.</td><td>A flow that runs on a schedule and messages clients who have been away longer than a fixed number of days: text first, then email.</td><td>The cut-off is the same for everyone, not each client’s own rhythm. A client who has just booked still gets the message.</td></tr>
+<tr><td>Due-for-groom rebooking</td><td>The reminder is set at 8 weeks for almost everyone, but only 244 of 1,161 regulars come every 7 to 9 weeks. 329 come sooner, so for them it is late; 588 come later.</td><td>A reminder a fixed time after a visit, protected against being sent twice, with a second follow-up or an email after it. Nick can change the gap himself.</td><td>Still one gap for every dog, so the timing problem stays until stage 4. A client who has already booked still gets the reminder.</td></tr>
+<tr><td>New lead follow-up</td><td>97 new leads did not book within 8 weeks. 45 of them never got a text from the shop; the others waited about 20 hours.</td><td>The follow-up starts 5 minutes after someone leaves an online booking unfinished, continues at fixed gaps, and stops if that person books online.</td><td>Only people who started booking online are covered, not leads who came another way. A regular who already has a future appointment can get the “you didn’t finish” text.</td></tr>
+</tbody></table><p class="out">Left for a later stage: Recurring schedule invite. 125 clients come like clockwork and only 4 are on a schedule, so the need is real. But Workflow has no ready way to pick the clients who come at a steady gap, and someone at the shop would still have to book the run of visits by hand.</p></div>
+<h2>The 10 points</h2><p class="jump">Jump to: <a href="#p1">1. Adding and changing Autopilots</a><a href="#p2">2. The agent sorts the live client list into the right Autopilot; the owner can also pick his own list</a><a href="#p3">3. Past conversations with a client become information tags</a><a href="#p4">4. The agent writes each message from templates, client information, past conversations and the owner’s preferences</a><a href="#p5">5. The owner sets special rules for everything or for one Autopilot</a><a href="#p6">6. Each action has an order of channels to try</a><a href="#p7">7. After the client replies, the AI carries on the conversation</a><a href="#p8">8. How the results are counted</a><a href="#p9">9. Messages go out without one-by-one approval; the owner sets the limits and can stop them</a><a href="#p10">10. The floor nobody can change</a></p>
+<div class="pt" id="p1"><h3><span class="num">1</span><span>Adding and changing Autopilots</span></h3><p class="what">How an Autopilot gets created and changed: first by the owner in a new interface, later by talking to the agent. Nothing runs until the owner switches it on.</p><div class="g3">
+<div class="col s1" id="p1s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>No agent and no AI. The three Autopilots (Win back lapsed clients, Due-for-groom rebooking, New lead follow-up) are built in Workflow as it is today, from its existing steps: wait, condition, text, email, tag, task. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>The owner sees and edits the three Autopilots in a new interface inside Growth Agent, not in the Workflow editor. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>The owner can change them himself: who, when, and what the message says. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>Each one stays a draft until it is switched on. This already exists today.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>The MoeGo team builds the first version of the three with the owner. <span class="tag i-p">Proposed</span></li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick wants “remind clients who are due but have not booked, not too often”. It is built on Workflow; later he opens it in Growth Agent and changes the wording himself.</p>
+<div class="caps"><a class="chip" href="index.html#c4">Draft / active states and two permission levels</a><a class="chip" href="index.html#c2">Steps: wait, condition, SMS, email, tag, task</a></div>
+</div>
+<div class="col s2" id="p1s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The owner can talk to the agent, within limits: the agent can change the Autopilots only in the ways the interface already offers. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>The agent can fill in only what it is allowed to. The system rejects anything else. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>More can be customised, driven by the new needs Nick raises. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>The system holds the agent to drafts: it cannot switch anything on, and cannot change an Autopilot that is running. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick tells the agent “send the due reminder a week earlier”; the agent drafts the change and Nick switches it on. When he asks for something the interface has no option for, the agent cannot do it yet: that becomes a new need to add.</p>
+<div class="oq"><b>Open questions</b><ul><li>The chat itself, where the owner talks to the agent. The document does not cover it.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c28">Fill-in-the-blank interface for drafting, checking and previewing</a><a class="chip" href="index.html#c27">Machine identity with draft-only permission</a></div>
+</div>
+<div class="col s3" id="p1s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The chat is no longer limited to the interface: the agent turns what the owner says into an Autopilot, and can create a new one even of a kind the interface does not offer yet. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick says: “Remind clients who are due but have not booked, not too often.” The agent comes back with a new Autopilot, even though the interface had no such option.</p>
+<div class="oq"><b>Open questions</b><ul><li>What happens to clients who are halfway through a flow when it is changed.</li></ul></div>
+</div>
+<div class="col s4" id="p1s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The agent suggests new Autopilots and changes on its own, from what the results show. The owner still switches each one on.</td><td class="n">No</td></tr>
+<tr><td>The owner can change a running Autopilot by talking, and sees what the change does to clients already in it before he confirms.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">The agent tells Nick that “win-back” gets few replies after the second message and suggests shortening it. Nick agrees and switches the new version on.</p>
+</div>
+</div></div>
+<div class="pt" id="p2"><h3><span class="num">2</span><span>The agent sorts the live client list into the right Autopilot; the owner can also pick his own list</span></h3><p class="what">The agent keeps watching every client and decides which Autopilot each one belongs in now, or none. The owner can also ask for a list of his own.</p><div class="g3">
+<div class="col s1" id="p2s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Three Autopilots, each for one situation. Each has a fixed rule that decides who enters, started by a schedule or by something that happens. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>The owner can change each rule himself in the new Growth Agent interface, choosing from the conditions Workflow already offers. Nothing sorts clients for him. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>“Due” is one fixed gap for every pet (today: 8 weeks), not each pet’s own rhythm.</td><td class="y">Yes</td></tr>
+<tr><td>Only clients who clearly agreed to marketing texts are sent to, or a short list checked by hand.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Biscuit usually comes every 6 weeks, but he only enters “Due-for-groom rebooking” once the fixed 8 weeks have passed. Nick can change 8 weeks to another number, for everyone at once.</p>
+<div class="oq"><b>Open questions</b><ul><li>How fast a newly added client is picked up (the delay noted for hand-added clients).</li><li>Which Autopilot wins when a client fits several.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c0">Scheduled triggers</a><a class="chip" href="index.html#c1">Event triggers (5 kinds)</a></div>
+</div>
+<div class="col s2" id="p2s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>More conditions for who enters an Autopilot, added as Nick raises new needs.</td><td class="n">No</td></tr>
+<tr><td>Before any send, one shared list of people to skip: clients who already have a future appointment, have an open complaint, are talking with staff or the AI receptionist, are blacklisted, or whose pet has passed away.</td><td class="n">No</td></tr>
+<tr><td>The owner can ask the agent for a list of his own, or pick the conditions himself. Either way the list can use only the conditions the interface offers.</td><td class="n">No</td></tr>
+<tr><td>When the agent fills in who an Autopilot targets, it can use only the client details it is allowed to use; the system rejects anything else.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client who already has a future appointment is skipped by all three Autopilots. Nick asks the agent for “everyone who had a de-shedding last month”: if the interface has that condition he gets the list; if not, the agent cannot build it yet and it becomes a new need to add.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether an owner’s own list is one-off or keeps updating.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c22">One shared “do not send” checklist</a><a class="chip" href="index.html#c28">Fill-in-the-blank interface for drafting, checking and previewing</a></div>
+</div>
+<div class="col s3" id="p2s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Lists are no longer limited to the interface: the agent can build a group the interface has no condition for. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The agent does the sorting: it looks at the client list every day and decides who enters which Autopilot, where fixed rules alone did it before. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>New Autopilots beyond the first three, each with its own group: the fourth one for Nick, “Recurring schedule invite”, and “new client, first to second visit”. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Membership events can start an Autopilot, so a renewal or a failed payment can put a client into one.</td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own rules and lists; nothing is shared between shops. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick asks for a group the interface has no condition for and still gets the list. The agent, not a fixed rule, decides each day whether Biscuit should enter “Due-for-groom rebooking”.</p>
+<div class="caps"><a class="chip" href="index.html#c20">Membership trigger</a><a class="chip" href="index.html#c26">New templates for high-value segments</a></div>
+</div>
+<div class="col s4" id="p2s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>“Due” follows each pet’s own rhythm: with 3 or more visits, that pet’s typical gap; otherwise a reference by breed and coat.</td><td class="n">No</td></tr>
+<tr><td>When the shop changes something, the agent picks the clients the change now suits and sends them one batch, through the same checks as every other message.</td><td class="n">No</td></tr>
+<tr><td>Works for many shops, not three. Each shop still keeps its own rules and lists, and client data never crosses from one shop to another. A new shop does not start from zero: it begins with the rules that worked in the pilot shops and changes them to fit. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>A business with several locations can set a rule once and apply it to all or some of its locations, and each location still has its own list. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Biscuit has not booked by week 5 of his 6-week rhythm, so he enters “Due-for-groom rebooking” then. The shop starts opening on Thursday evenings; the agent picks the clients who said they finish work at 5:30.</p>
+<div class="caps"><a class="chip" href="index.html#c23">Due date from each pet's real rhythm</a><a class="chip" href="index.html#c37">Shop-change reverse wake-up</a></div>
+</div>
+</div></div>
+<div class="pt" id="p3"><h3><span class="num">3</span><span>Past conversations with a client become information tags</span></h3><p class="what">What a client said by text or phone is boiled down to a few short tags on their profile and used in every later contact.</p><div class="g3">
+<div class="col s1" id="p3s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Nothing reads the conversations. Replies land in the shop’s existing inbox and staff answer them.</td><td class="y">Yes</td></tr>
+<tr><td>Staff can put a tag on a client’s profile by hand, and an Autopilot can add a tag as one of its steps. <span class="tag i-p">Proposed</span></td><td class="y">Yes</td></tr>
+<tr><td>The only “stop” a client can ask for is a permanent unsubscribe.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client writes “I’m off work at 5:30”. A staff member reads it; nothing is saved unless they tag the client themselves.</p>
+<div class="caps"><a class="chip" href="index.html#c2">Steps: wait, condition, SMS, email, tag, task</a></div>
+</div>
+<div class="col s2" id="p3s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>A fixed set of information tags in the interface, such as “text only”, “evenings only” and “not now”. New ones are added as Nick raises new needs.</td><td class="n">No</td></tr>
+<tr><td>The agent reads the replies in the shop’s inbox and suggests a tag, only from that fixed set. A staff member confirms it before it is saved.</td><td class="n">No</td></tr>
+<tr><td>Tags can be used as conditions: for who enters an Autopilot, and for the owner’s own lists.</td><td class="n">No</td></tr>
+<tr><td>The owner can ask the agent who has a given tag, or to tag a client for him.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client writes “I’m off work at 5:30”. The agent suggests “evenings only”; a staff member agrees. A remark that fits none of the fixed tags is not saved.</p>
+</div>
+<div class="col s3" id="p3s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Tags are no longer limited to the fixed set: the agent can create a new tag from what a client says.</td><td class="n">No</td></tr>
+<tr><td>The agent saves tags by itself. The owner can see each tag and what the client said, and can correct or remove it.</td><td class="n">No</td></tr>
+<tr><td>The agent uses the tags when it sorts clients each day (point 2).</td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own tags; nothing is shared between shops.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client writes “only Dana can do my dog”. No fixed tag fits, so the agent creates “only wants Dana”.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether the owner confirms a tag before it is used, now that staff no longer confirm each one.</li><li>Whether the AI Receptionist already does this.</li></ul></div>
+</div>
+<div class="col s4" id="p3s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Long-term memory: what a client said in any conversation is remembered and used in every later contact.</td><td class="n">No</td></tr>
+<tr><td>A client can say “not now”: silence for 30 days, then one check-back.</td><td class="n">No</td></tr>
+<tr><td>The agent acts on tags by itself: when the shop changes something, it picks the clients whose tags the change now suits (point 2). <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Works for many shops. Each shop keeps its own tags, and what a client told one shop never reaches another. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">“I’m off work at 5:30” becomes “evenings only”; when the shop starts opening on Thursday evenings, that client is contacted. “Maybe later” becomes “not now, ask again in a month”, and a month later the agent asks once.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether tags expire.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c36">Long-term client memory</a><a class="chip" href="index.html#c21">“Not now” soft opt-out</a><a class="chip" href="index.html#c37">Shop-change reverse wake-up</a></div>
+</div>
+</div></div>
+<div class="pt" id="p4"><h3><span class="num">4</span><span>The agent writes each message from templates, client information, past conversations and the owner’s preferences</span></h3><p class="what">Each time a client is contacted, the agent uses everything it knows to decide what to say, then hands it to text, email or phone.</p><div class="g3">
+<div class="col s1" id="p4s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>A fixed template with blanks: within one Autopilot, every client gets the same sentences with their own name and pet filled in. No AI writes anything.</td><td class="y">Yes</td></tr>
+<tr><td>The owner can edit each template himself in the new Growth Agent interface. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>Sent by text or email.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Each of the three Autopilots has its own template. A dog with a health condition gets the same text as everyone else.</p>
+<div class="caps"><a class="chip" href="index.html#c2">Steps: wait, condition, SMS, email, tag, task</a></div>
+</div>
+<div class="col s2" id="p4s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The owner can ask the agent to write or rewrite a template, and say how he wants it to sound. The agent drafts it; the owner approves it before it is used.</td><td class="n">No</td></tr>
+<tr><td>Each fixed tag can carry a sentence written in advance. If a client has the tag, that sentence is added to the message, or one is left out.</td><td class="n">No</td></tr>
+<tr><td>All wording is still written before it is used: the template plus the tag sentences. The owner has read every sentence a client can receive.</td><td class="n">No</td></tr>
+<tr><td>More blanks to fill in, added as Nick raises new needs.</td><td class="n">No</td></tr>
+<tr><td>Before a change is switched on, the owner sees 3 real sample messages, exactly as clients will receive them.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick tells the agent to keep the due reminder short and friendly; it rewrites the template and he reads 3 samples. A client tagged “evenings only” gets the added sentence “we also have weekday evening times”; a client tagged “text only” gets the message without “or call us”.</p>
+<div class="oq"><b>Open questions</b><ul><li>Fixed text or freshly written text: the document does not decide. This page proposes fixed text up to stage 2 and text written per client from stage 3.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c25">Preview and exact cost before turning on</a></div>
+</div>
+<div class="col s3" id="p4s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The agent writes each message at the moment it is sent, for the one client it goes to, from the template, that client’s details and their tags. The owner does not see the wording beforehand; he checks it afterwards.</td><td class="n">No</td></tr>
+<tr><td>The owner states his preferences in his own words, of any kind, and the agent follows them in everything it writes.</td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own templates, tone and preferences.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client tagged “evenings only” gets a reminder that talks about evening visits. Nick says “never offer a discount in a first message”, and the agent keeps to it.</p>
+<div class="oq"><b>Open questions</b><ul><li>How the owner checks wording that is different for every client, now that there is no single template to read.</li></ul></div>
+</div>
+<div class="col s4" id="p4s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The message offers times that are really free right now, and avoids holidays and closed days.</td><td class="n">No</td></tr>
+<tr><td>A household with several pets due around the same time gets one message that names them all.</td><td class="n">No</td></tr>
+<tr><td>The agent writes with everything it remembers about the client from past conversations (point 3).</td><td class="n">No</td></tr>
+<tr><td>When a cancellation opens a slot, the agent messages a few suitable clients, waits, and stops once the slot is taken. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Works for many shops: a new shop starts from wording that worked in the pilot shops and makes it its own. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client tagged “evenings only” is offered an evening time that is really free. A dog with a health condition: the message mentions a groomer with experience. A cancellation appears and a client is nearly due: the agent contacts him.</p>
+<div class="oq"><b>Open questions</b><ul><li>Phone calls. The document only says the pilot does no AI calls.</li><li>Learning the shop’s tone from messages it sent before.</li><li>Knowing which groomer is good at what.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c34">Real open slots inside the message</a><a class="chip" href="index.html#c24">One message for a multi-pet household</a><a class="chip" href="index.html#c33">The AI's toolbox, in production</a><a class="chip" href="index.html#c36">Long-term client memory</a><a class="chip" href="index.html#c38">Real-time fill across several clients</a></div>
+</div>
+</div></div>
+<div class="pt" id="p5"><h3><span class="num">5</span><span>The owner sets special rules for everything or for one Autopilot</span></h3><p class="what">The owner’s house rules. Some cover every Autopilot, some only one.</p><div class="g3">
+<div class="col s1" id="p5s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Rules for one Autopilot are the way it is built: how many messages, how long it waits. The owner changes them himself in the new Growth Agent interface. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>One place in the interface for rules that cover every Autopilot, with a fixed set to choose from: sending hours, and the most new contacts per client in a period. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>These rules are enforced on what the Autopilots send: a message outside the hours waits until the next morning. Messages from the shop’s other systems are not counted yet. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>One built-in limit: Workflow’s “how often” setting, which the owner sets himself. It counts Workflow’s own texts and nothing else: not emails, not the shop’s other automatic messages.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>The three Autopilots are checked by hand against the automatic messages the shop already has, because those are not counted. <span class="tag i-p">Proposed</span></li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick sets “nothing after 7 PM” and “one new contact per client per 7 days” himself in the interface; both hold for what the three Autopilots send. “Win-back stops after 2 messages” holds because the flow is built with two messages.</p>
+<div class="oq"><b>Open questions</b><ul><li>Which rule wins when a rule for everything and a rule for one Autopilot disagree.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c17">One contact limit across all channels and systems</a><a class="chip" href="index.html#c18">Quiet hours and sending window</a></div>
+</div>
+<div class="col s2" id="p5s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The owner can tell the agent a rule in chat. The agent can set only the rules the interface has, and the owner approves the change.</td><td class="n">No</td></tr>
+<tr><td>New kinds of rule are added as Nick raises new needs.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick tells the agent “make it nothing after 6 PM”; the agent changes the setting and Nick approves. A rule the interface does not have becomes a new need to add.</p>
+</div>
+<div class="col s3" id="p5s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The owner can state any rule to the agent in his own words. He does not need to find an option for it: a rule the interface has no setting for still takes effect. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>A rule can be about anything: who to contact or leave alone, when to send, what to say or never say, which channel to use. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>A rule can cover everything, one Autopilot, or one kind of client. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The agent repeats the rule back as it understood it. Once the owner confirms, the agent follows it every time it sorts clients and writes a message. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The contact limit counts texts and emails from every system, not only the Autopilots. Answers to a client’s question are counted separately.</td><td class="n">No</td></tr>
+<tr><td>Sending hours apply to every message the shop sends out, not only the Autopilots.</td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own rules. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick says: “never mention prices in a win-back message”, “leave Dana’s clients alone while she is on leave”, “no reminders in the week before Christmas”. The interface has no setting for any of the three; the agent repeats each one back and then keeps to it.</p>
+<div class="oq"><b>Open questions</b><ul><li>How the owner sees all the rules he has stated in his own words, and removes one.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c17">One contact limit across all channels and systems</a><a class="chip" href="index.html#c18">Quiet hours and sending window</a></div>
+</div>
+<div class="col s4" id="p5s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Each automatic message the shop already had gets one of three labels: taken over by the agent, left unchanged, or left but counted toward the contact limit.</td><td class="n">No</td></tr>
+<tr><td>The AI recommends new rules on its own, either for everything or for one Autopilot, from what the results show. A recommended rule takes effect only when the owner accepts it. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>Works for many shops: a new shop starts with the rules that worked in the pilot shops, and changes them to fit. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">“Leave my birthday text alone” becomes a setting: the birthday text stays as it is, the old rebooking reminder is taken over by the agent, and the monthly newsletter counts toward the 7-day limit. The AI recommends a rule for everything (“no messages on Sundays: almost nobody replies”) and one for a single Autopilot (“stop win-back after one message”); Nick accepts the first and declines the second.</p>
+<div class="caps"><a class="chip" href="index.html#c30">Living alongside the shop's existing automatic messages</a></div>
+</div>
+</div></div>
+<div class="pt" id="p6"><h3><span class="num">6</span><span>Each action has an order of channels to try</span></h3><p class="what">For the same job, which way to contact the client first, and which to fall back to.</p><div class="g3">
+<div class="col s1" id="p6s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Each Autopilot has one fixed order, the same for every client, built from Workflow’s existing steps: text first, wait, then email. The owner changes it himself in the new Growth Agent interface. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>If a client can be reached only by email, the Autopilot keeps using email for them. Once texts become possible for that client, it switches to text. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>A client who unsubscribed from texts or emails is not sent that kind of message.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>Not yet: the fallback still goes out if the client replied in between. Only “New lead follow-up” stops when the client books online.</li><li>No phone calls.</li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">“Due-for-groom”: text first, email after 3 days. A client who answered the text on day 2 still gets the email. A client with no text channel gets the reminder by email every time; after she turns texts on, the next reminder comes by text.</p>
+<div class="oq"><b>Open questions</b><ul><li>Which channels each client has agreed to. Only 9.5% of clients have given explicit consent to marketing texts; the document asks whether the pilot and the Beta send only to them.</li><li>The channel order itself. The document has nothing on it.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c2">Steps: wait, condition, SMS, email, tag, task</a><a class="chip" href="index.html#c14">Stop when the client replies</a><a class="chip" href="index.html#c15">Stop when the client books</a></div>
+</div>
+<div class="col s2" id="p6s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The owner can tell the agent to change an Autopilot’s order in chat. The agent can set only the orders the interface offers, and the owner approves the change.</td><td class="n">No</td></tr>
+<tr><td>A fixed tag about how to reach a client, such as “text only”, wins over the Autopilot’s order: that client is never sent on another channel.</td><td class="n">No</td></tr>
+<tr><td>The fallback is not sent if the client has replied or booked in the meantime (points 2 and 7).</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick tells the agent “for win-back, try email first”; the agent changes it and Nick approves. A client tagged “text only” gets the text and never the email. A client who answered the text on day 2 does not get the email planned for day 3.</p>
+<div class="caps"><a class="chip" href="index.html#c22">One shared “do not send” checklist</a><a class="chip" href="index.html#c14">Stop when the client replies</a></div>
+</div>
+<div class="col s3" id="p6s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The order is no longer the same for everyone: the agent picks the channel for each client from what it knows about them, such as their tags and the channel they answered on before. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The owner can state any channel rule in his own words (point 5), and the agent picks within it. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>All channels count toward the same contact limit.</td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own channel orders. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">One client always answers email and never texts, so the agent emails her first. </p>
+<div class="caps"><a class="chip" href="index.html#c17">One contact limit across all channels and systems</a></div>
+</div>
+<div class="col s4" id="p6s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>What each client said about how to reach them, in any conversation, is remembered and wins over everything else.</td><td class="n">No</td></tr>
+<tr><td>The AI recommends changes to the channel order on its own, from what the results show. The owner decides. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Phone can join the order as a channel. The document only says the pilot makes no AI calls. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Works for many shops: a new shop starts with the channel orders that worked in the pilot shops. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client who said “don’t call” is never called, whatever the owner set.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether phone calls are in scope at all, and whether a first call needs the owner’s go-ahead.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c36">Long-term client memory</a></div>
+</div>
+</div></div>
+<div class="pt" id="p7"><h3><span class="num">7</span><span>After the client replies, the AI carries on the conversation</span></h3><p class="what">When a client answers, the AI continues the conversation: it answers questions, books, reschedules or adds a service. A later step planned in the same Autopilot is cancelled. Staff step in only when the AI cannot handle it.</p><div class="g3">
+<div class="col s1" id="p7s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-doc">From the sources</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>No AI answers. Replies arrive in the shop’s existing inbox and staff handle them, including the booking.</td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>Not yet: Workflow does not see the reply, so a later step of the same Autopilot is not cancelled.</li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client replies “can I come Thursday?”. A staff member sees it in the inbox, checks Thursday and books by hand. Next week’s second follow-up still goes out.</p>
+<div class="caps"><a class="chip" href="index.html#c14">Stop when the client replies</a></div>
+</div>
+<div class="col s2" id="p7s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The system sees the reply and cancels the next step of that Autopilot.</td><td class="n">No</td></tr>
+<tr><td>The AI answers only a fixed list of simple questions set up in the interface, such as opening hours and address, with answers the owner has approved. The list grows as Nick raises new needs.</td><td class="n">No</td></tr>
+<tr><td>Everything else goes to staff, together with which Autopilot and which message the client is answering.</td><td class="n">No</td></tr>
+<tr><td>Staff are told that a conversation is waiting, and they do the booking.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">“Are you open on Sundays?” is answered by the AI from the approved list. “Can I come Thursday?” goes to staff with the reminder attached, and a staff member books. Next week’s second follow-up is cancelled.</p>
+<div class="oq"><b>Open questions</b><ul><li>From which stage the AI answers. The ten-points page makes “the AI carries on” the goal; the document has staff answering until its GA stage (stage 4 here). The split on this page, limited answers from stage 2, is proposed.</li><li>Which AI carries on: the AI Receptionist or the Growth Agent itself.</li><li>A reply that arrives at night: answer at once or wait until morning. The document leaves this open.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c14">Stop when the client replies</a><a class="chip" href="index.html#c32">Emergency stop and hand-over with context</a></div>
+</div>
+<div class="col s3" id="p7s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The AI is no longer limited to the fixed list: it answers a client’s questions in its own words, from what it knows about the shop and the client. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The AI uses the client’s information tags (point 3) in the conversation: it does not ask what it already knows, and what it offers fits the tags. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>What the client says in the conversation becomes new tags, saved by the AI for next time. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>When the client wants to book or change a visit, the AI asks what is needed (service, day, time of day) and hands staff a request that is ready to book. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The owner’s rules (point 5) also apply to what the AI says in a conversation. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Once the client books, by any route, every other reminder planned for them stops.</td><td class="n">No</td></tr>
+<tr><td>Complaints and anything the AI cannot handle go to staff, with the whole conversation. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own conversations and answers. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client tagged “evenings only” and “only wants Dana” replies “can I come Thursday?”. The AI does not ask morning or afternoon; it asks only which service, then hands staff: “Megan, Biscuit, full groom, Thursday evening, with Dana”. In the chat she adds “Biscuit hates the dryer”; the AI saves that as a new tag.</p>
+<div class="oq"><b>Open questions</b><ul><li>The exact list of what goes to a person: complaints, things the AI cannot do, and so on.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c15">Stop when the client books</a><a class="chip" href="index.html#c32">Emergency stop and hand-over with context</a></div>
+</div>
+<div class="col s4" id="p7s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The AI finishes the job by itself over several messages: it looks up times that are really free, books, reschedules, adds a service.</td><td class="n">No</td></tr>
+<tr><td>Staff step in only when the AI cannot handle it, and receive the same context.</td><td class="n">No</td></tr>
+<tr><td>Works for many shops, each with its own conversations. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client replies “can I come Thursday?”. The AI looks up Thursday’s real open times, offers two, and books the one the client picks.</p>
+<div class="caps"><a class="chip" href="index.html#c35">Booking by text, over several turns</a><a class="chip" href="index.html#c33">The AI's toolbox, in production</a></div>
+</div>
+</div></div>
+<div class="pt" id="p8"><h3><span class="num">8</span><span>How the results are counted</span></h3><p class="what">The owner sees how many bookings and how much revenue the agent brought, and how much of it is truly extra.</p><div class="g3">
+<div class="col s1" id="p8s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>What Workflow counts today: any booking within 7 days of a message counts as brought by it. There is no left-out group, so it cannot tell who would have come back anyway.</td><td class="y">Yes</td></tr>
+<tr><td>The new Growth Agent interface shows, for each of the three Autopilots, how many messages went out and how many bookings followed, by that 7-day rule. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>The true extra is counted by hand by the MoeGo team: a small group is left unmessaged on purpose, and the bookings of the two groups are compared.</li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick opens “Due-for-groom rebooking” and sees how many reminders went out and how many bookings followed. How many of those are truly extra, the team tells him.</p>
+<div class="oq"><b>Open questions</b><ul><li>The report the owner reads. The document does not cover it.</li></ul></div>
+</div>
+<div class="col s2" id="p8s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>A left-out group is kept automatically for this shop, so the interface also shows how much of the bookings is extra.</td><td class="n">No</td></tr>
+<tr><td>Replies are counted too, now that the system sees them (point 7).</td><td class="n">No</td></tr>
+<tr><td>The owner can ask the agent about results in chat. The agent answers only from the fixed set of numbers the interface has: messages, replies, bookings, revenue, extra bookings, per Autopilot.</td><td class="n">No</td></tr>
+<tr><td>The agent writes a short summary on a fixed schedule. New numbers are added as Nick raises new needs.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>The MoeGo team checks the numbers by hand before they are relied on.</li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick asks the agent “how did win-back do last month?” and gets the numbers for that Autopilot, including how many bookings were extra. A question the fixed numbers cannot answer becomes a new need to add.</p>
+<div class="caps"><a class="chip" href="index.html#c19">Holdout group and true incremental results</a></div>
+</div>
+<div class="col s3" id="p8s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Questions are no longer limited to the fixed numbers: the owner asks anything about results in his own words, and the agent works out the answer. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Results can be split by information tag or by any group of clients (points 2 and 3). <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The left-out group is built into the system for every shop: 5%–10% of clients are kept unmessaged but recorded, without anyone checking by hand.</td><td class="n">No</td></tr>
+<tr><td>Bookings that staff made from a request the AI prepared (point 7) are counted as brought by the agent. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops sees only its own results. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick asks “do Dana’s clients come back more than the others after a win-back message?”. No fixed number answers that; the agent works it out.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether every later visit of a recurring client counts as brought by the agent. The document leaves this open.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c19">Holdout group and true incremental results</a></div>
+</div>
+<div class="col s4" id="p8s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The AI uses the results on its own: it recommends changing or switching off an Autopilot that adds little. The owner decides.</td><td class="n">No</td></tr>
+<tr><td>The count includes the bookings the AI made by itself in conversation (point 7).</td><td class="n">No</td></tr>
+<tr><td>Works for many shops: a shop can see how it compares with similar shops, without seeing any other shop’s data.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">The AI tells Nick which Autopilot added the most and which one it recommends switching off.</p>
+</div>
+</div></div>
+<div class="pt" id="p9"><h3><span class="num">9</span><span>Messages go out without one-by-one approval; the owner sets the limits and can stop them</span></h3><p class="what">Once an Autopilot is on, each message goes out as soon as it is ready. The owner does not tick messages one by one. His control is: switching the Autopilot on, the limits it runs within, a way to stop everything, and a record of what was sent.</p><div class="g3">
+<div class="col s1" id="p9s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>There is no AI at this stage. Once the owner switches an Autopilot on, Workflow sends each templated message by itself; nobody ticks messages one by one. The document planned a person confirming every send at this stage; that step is not kept. <span class="tag i-s">Sherry’s decision</span></td><td class="y">Yes</td></tr>
+<tr><td>The brake is switching an Autopilot off in the new interface. It stops new sends for that Autopilot. <span class="tag i-p">Proposed</span></td><td class="y">Yes</td></tr>
+</tbody></table>
+<div class="lbl">Notes</div><ul class="it"><li>The limits are narrow by design: one shop, three Autopilots, the shop-wide rules from point 5, only clients who clearly agreed.</li><li>The record of what went out is pulled by the MoeGo team when the owner asks. <span class="tag i-p">Proposed</span></li></ul>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick switches on “Due-for-groom rebooking” once. Each reminder then goes out by itself. To stop, he switches that Autopilot off.</p>
+<div class="oq"><b>Open questions</b><ul><li>The document asks whether a half-manual pilot is acceptable: drafts confirmed by the owner, replies answered by staff. Direct sending changes the first half of that question.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c4">Draft / active states and two permission levels</a></div>
+</div>
+<div class="col s2" id="p9s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>What the agent drafts (a template, a tag sentence, a rule change) is approved by the owner once. After that the messages built from it go out by themselves.</td><td class="n">No</td></tr>
+<tr><td>One stop button for the shop: one press and nothing more goes out, the three Autopilots and the AI’s answers alike, until the owner turns it back on.</td><td class="n">No</td></tr>
+<tr><td>The owner can also stop or pause by telling the agent in chat.</td><td class="n">No</td></tr>
+<tr><td>A record in the interface of every message sent and every answer the AI gave, which the owner can open himself.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick approves the rewritten due reminder once; the reminders then go out by themselves. He tells the agent “pause win-back this week”, opens the record to see what went out, and has one button to stop it all.</p>
+</div>
+<div class="col s3" id="p9s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Messages the AI writes for each client at the moment of sending go out without the owner seeing them first. The per-client approval queue the document plans is not built. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>The owner approves an Autopilot once, together with how long it runs and a daily or monthly spending cap. <span class="tag i-s">Sherry’s decision</span></td><td class="n">No</td></tr>
+<tr><td>The owner can name, in his own words, the things that always need his OK first (point 5). Those wait for him; everything else goes out. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The stop button also catches messages already on their way, and can stop one Autopilot without stopping the rest.</td><td class="n">No</td></tr>
+<tr><td>The record shows, for each message, why it was sent and what it was based on: which Autopilot, which tags, which rule. It also shows which Autopilots the agent set up, and why. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Each of the three pilot shops has its own stop button, caps and record. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick approves “Due-for-groom rebooking” once, with an end date and a monthly cap. He says “always ask me before offering a discount”; a message with a discount waits for him, the rest go out.</p>
+<div class="oq"><b>Open questions</b><ul><li>Whether anything needs the owner first by default, even if he has not said so: for example a discount or a first phone call.</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c32">Emergency stop and hand-over with context</a><a class="chip" href="index.html#c31">Per-recipient approval queue</a><a class="chip" href="index.html#c29">Source label and audit trail</a></div>
+</div>
+<div class="col s4" id="p9s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-prop">Proposed, not in the document</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Direct sending also covers what is new in stage 4: the bookings the AI makes in conversation (point 7) and the batches sent after a shop change (point 2). The same limits, stop button and record apply to them.</td><td class="n">No</td></tr>
+<tr><td>The AI pauses itself and tells the owner when something looks wrong, for example far more unsubscribes than usual.</td><td class="n">No</td></tr>
+<tr><td>Works for many shops: a business with several locations can stop one location or all of them.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">The stop button also pauses the AI’s conversations, and the record shows the bookings it made.</p>
+</div>
+</div></div>
+<div class="pt" id="p10"><h3><span class="num">10</span><span>The floor nobody can change</span></h3><p class="what">Protections the owner cannot switch off and the agent cannot get around. The owner never sees them, but one failure is a compliance problem.</p><div class="g3">
+<div class="col s1" id="p10s1"><div class="colh"><span class="st">Stage 1 · One-shop pilot, no AI</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Before every send, the system checks that the pet has not passed away.</td><td class="y">Yes</td></tr>
+<tr><td>If the opt-out check itself cannot run, the message is held, not sent. This is the one fix the document asks for before the pilot.</td><td class="n">No</td></tr>
+<tr><td>Every message from the three Autopilots is treated as marketing, so it always goes through the unsubscribe check. The owner cannot change that in the new interface. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The three Autopilots cannot send the same text to the same client twice. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client who unsubscribed is never sent a promotion. When the check cannot run, the message is held. Nobody gets the same reminder twice.</p>
+<div class="oq"><b>Open questions</b><ul><li>From the document’s open questions: which messages count as service notices and which as marketing (service report, groomer-on-leave notice, due reminder, failed-payment recovery).</li></ul></div>
+<div class="caps"><a class="chip" href="index.html#c3">Deceased-pet check before sending</a><a class="chip" href="index.html#c12">Opt-out check that fails safe</a><a class="chip" href="index.html#c6">Stop promotions disguised as notifications</a><a class="chip" href="index.html#c5">No-duplicate protection for every trigger</a></div>
+</div>
+<div class="col s2" id="p10s2"><div class="colh"><span class="st">Stage 2 · One-shop pilot, with the agent</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The agent cannot get around the floor: whatever it drafts or changes goes through the same checks, and it can only create marketing messages. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>The AI’s answers to clients (point 7) go through the floor too: a client who unsubscribed from everything is not answered with a promotion. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>When the client unsubscribes, the remaining steps of every Autopilot end.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick asks the agent to relabel a promotion as a “service notice” so that more people get it. The agent cannot do it.</p>
+<div class="caps"><a class="chip" href="index.html#c6">Stop promotions disguised as notifications</a><a class="chip" href="index.html#c16">Stop on payment or opt-out</a></div>
+</div>
+<div class="col s3" id="p10s3"><div class="colh"><span class="st">Stage 3 · +2 pilot shops</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>Every message the AI writes for one client is checked against the floor before it goes out. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>A rule the owner states in his own words (point 5) cannot switch the floor off. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Nobody gets the same text twice, whatever started the message, even when the system crashes or retries.</td><td class="n">No</td></tr>
+<tr><td>Known weak spots are fixed: specially written input cannot make the system do something it should not, and the permission check for chain shops is actually written.</td><td class="n">No</td></tr>
+<tr><td>Long waits hold up with more shops, and marketing email no longer shares a sender with receipts and verification codes.</td><td class="n">No</td></tr>
+<tr><td>When a payment succeeds, the remaining steps end.</td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">Nick tells the agent “message everyone, including the ones who unsubscribed”. The agent says it cannot, and does not.</p>
+<div class="caps"><a class="chip" href="index.html#c5">No-duplicate protection for every trigger</a><a class="chip" href="index.html#c9">Fix: send first, record later</a><a class="chip" href="index.html#c8">Fix: 60-second lock expires too early</a><a class="chip" href="index.html#c10">Fix: unsafe expressions</a><a class="chip" href="index.html#c11">Fix: multi-location permission check never written</a><a class="chip" href="index.html#c7">Waiting that scales</a><a class="chip" href="index.html#c13">Separate sender for marketing email</a><a class="chip" href="index.html#c16">Stop on payment or opt-out</a></div>
+</div>
+<div class="col s4" id="p10s4"><div class="colh"><span class="st">Stage 4 · Multi-shop Beta</span><span class="tag k-mix">Partly proposed</span></div>
+<table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
+<tr><td>The batches the agent starts after a shop change go through the same checks.</td><td class="n">No</td></tr>
+<tr><td>The same floor covers everything else new in stage 4: bookings the AI makes in conversation, and phone calls if they are added. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+<tr><td>Works for many shops: the floor is the same for every shop, and no shop can change it. <span class="tag i-p">Proposed</span></td><td class="n">No</td></tr>
+</tbody></table>
+<div class="lbl">In Nick’s shop</div><p class="exm">A client who unsubscribed is not picked for a shop-change batch either.</p>
+<div class="caps"><a class="chip" href="index.html#c37">Shop-change reverse wake-up</a></div>
+</div>
+</div></div>
+</div><script>
+(function(){
+var zh=document.documentElement.lang=='zh',root=document.querySelector('.wrap'),
+ KEY='hl:'+(location.pathname.split('/').pop()||document.title),list=[];
+try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(x){}}
+function texts(){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode())a.push(n);return a;}
+function pos(node,off){var a=texts(),p=0;for(var i=0;i<a.length;i++){if(a[i]===node)return p+off;p+=a[i].length;}return -1;}
+function point(c,o){if(c.nodeType==3)return pos(c,o);var a=texts(),p=0,k=c.childNodes[o];
+ for(var i=0;i<a.length;i++){if(k?(k===a[i]||k.contains(a[i])||(k.compareDocumentPosition(a[i])&4)):!(c.contains(a[i])||(c.compareDocumentPosition(a[i])&2)))return p;p+=a[i].length;}return p;}
+function paint(h){var a=texts(),p=0;a.forEach(function(n){var len=n.length,s=Math.max(h.s,p),e=Math.min(h.e,p+len);
+ if(s<e&&n.data.trim()){var r=document.createRange();r.setStart(n,s-p);r.setEnd(n,e-p);var m=document.createElement('mark');m.dataset.h=h.id;
+  m.title=zh?'点击取消高亮':'Click to remove';r.surroundContents(m);}p+=len;});}
+function unpaint(id){root.querySelectorAll('mark[data-h="'+id+'"]').forEach(function(m){var q=m.parentNode;while(m.firstChild)q.insertBefore(m.firstChild,m);q.removeChild(m);q.normalize();});}
+var btn=document.createElement('button');btn.id='hlbtn';btn.textContent=zh?'高亮':'Highlight';btn.style.display='none';document.body.appendChild(btn);
+var clr=document.createElement('button');clr.id='hlclr';document.body.appendChild(clr);
+function count(){clr.style.display=list.length?'':'none';clr.textContent=(zh?'清除全部高亮（':'Clear all highlights (')+list.length+(zh?'）':')');}
+list.forEach(paint);count();
+var cur=null;
+document.addEventListener('mouseup',function(ev){if(ev.target===btn)return;setTimeout(function(){
+ var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed||!root.contains(sel.anchorNode)||!root.contains(sel.focusNode)){btn.style.display='none';cur=null;return;}
+ var r=sel.getRangeAt(0),s=point(r.startContainer,r.startOffset),e=point(r.endContainer,r.endOffset);
+ if(s<0||e<=s){btn.style.display='none';return;}cur={s:s,e:e};
+ var b=r.getBoundingClientRect();btn.style.display='';btn.style.left=(window.scrollX+b.left)+'px';btn.style.top=(window.scrollY+b.bottom+6)+'px';},0);});
+btn.addEventListener('mousedown',function(ev){ev.preventDefault();});
+btn.addEventListener('click',function(){if(!cur)return;var h={id:Date.now().toString(36),s:cur.s,e:cur.e};list.push(h);paint(h);save();count();
+ window.getSelection().removeAllRanges();btn.style.display='none';cur=null;});
+root.addEventListener('click',function(ev){var m=ev.target.closest&&ev.target.closest('mark[data-h]');if(!m||!window.getSelection().isCollapsed)return;
+ ev.preventDefault();var id=m.dataset.h;unpaint(id);list=list.filter(function(h){return h.id!=id});save();count();});
+clr.addEventListener('click',function(){list.forEach(function(h){unpaint(h.id)});list=[];save();count();});
+})();
+</script></body></html>
