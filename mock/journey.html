@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>一位客户的完整旅程 / One client's full journey</title>
+<style>
+:root{--ink:#1d2330;--mute:#667085;--line:#e3e6ec;--bg:#f7f8fa;--card:#fff;--ap:#2563a8;--apbg:#eaf2fb;--cl:#1d2330;--clbg:#eef0f4;--tm:#a85d00;--tmbg:#fff4dc;--ok:#16794c;--okbg:#e8f6ee;--no:#667085;--why:#7a3fb0;--whybg:#f6f0fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;width:236px;flex:none;height:100vh;overflow:auto;padding:20px 14px;border-right:1px solid var(--line);background:var(--card)}
+nav .brand{font-weight:700;margin-bottom:4px}
+nav .internal{font-size:12px;color:#b42318;background:#fdecea;border-radius:4px;padding:3px 7px;display:inline-block;margin-bottom:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.lang button{flex:1;border:0;background:#fff;padding:6px 0;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
+.lang button.on{background:var(--ink);color:#fff}
+nav a{display:block;padding:6px 8px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--bg)}
+nav a.cur{background:var(--apbg);color:var(--ap);font-weight:600}
+nav a.back{color:var(--mute);font-size:13px;margin-bottom:8px}
+nav a small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.legend{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.legend div{margin:6px 0}
+main{flex:1;min-width:0;padding:26px 34px 80px}
+h1{font-size:26px;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:22px}
+h2{font-size:20px;margin:0 0 2px}
+.sum{color:var(--mute);margin:0 0 14px}
+h3{font-size:15.5px;margin:22px 0 8px}
+.note{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px;background:#fdecea;border:1px solid #f5c6c0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg);font-size:14px}
+.box b.t{display:block;margin-bottom:4px}
+.box div{margin:2px 0}
+.ev{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev .when{flex:none;width:150px;font-size:12.5px;color:var(--mute);padding-top:2px}
+.ev .when b{display:block;color:var(--ink);font-size:13px}
+.ev .what{flex:1;min-width:0}
+.who{display:inline-block;font-size:11.5px;font-weight:600;border-radius:9px;padding:0 8px;margin-bottom:6px}
+.who.ap{background:var(--apbg);color:var(--ap)}.who.cl{background:var(--clbg);color:var(--cl)}.who.tm{background:var(--tmbg);color:var(--tm)}.who.sy{background:#f1f3f7;color:var(--mute)}
+.n{margin:4px 0}
+.chat{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-width:620px}
+.m{max-width:86%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.5}
+.m .o{display:block}
+.m .tr{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed rgba(0,0,0,.15);font-size:12.5px;opacity:.8}
+.m .by{display:block;font-size:11px;opacity:.7;margin-bottom:1px}
+.m.a{align-self:flex-end;background:var(--ap);color:#fff;border-bottom-right-radius:4px}
+.m.a .tr{border-top-color:rgba(255,255,255,.35)}
+.m.t{align-self:flex-end;background:var(--tmbg);color:#4a2c00;border:1px solid #f1d9a6;border-bottom-right-radius:4px}
+.m.c{align-self:flex-start;background:var(--clbg);border-bottom-left-radius:4px}
+.why{background:var(--whybg);border-left:3px solid var(--why);border-radius:0 6px 6px 0;padding:7px 12px;margin:8px 0;font-size:13.5px}
+.why b{color:var(--why)}
+.bk{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bk .pill{font-size:11.5px;font-weight:600;border-radius:9px;padding:0 8px;white-space:nowrap}
+.bk.y{border-color:#bfe3cf;background:var(--okbg)}.bk.y .pill{background:var(--ok);color:#fff}
+.bk.x .pill{background:#e3e6ec;color:var(--no)}
+.bk.c{background:#fdecea;border-color:#f5c6c0}.bk.c .pill{background:#b42318;color:#fff}
+.tags{margin:8px 0;font-size:13px}
+.tags span{display:inline-block;border:1px dashed var(--why);color:var(--why);border-radius:9px;padding:0 8px;margin:2px 4px 2px 0;background:#fff}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f3f7;white-space:nowrap}
+tr.y td:first-child{border-left:3px solid var(--ok)}
+tr.c td{color:var(--mute);text-decoration:line-through}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:13.5px}
+.path span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--bg)}
+.path i{color:var(--mute);font-style:normal}
+@media(max-width:900px){.wrap{display:block}nav{position:sticky;top:0;width:auto;height:auto;max-height:40vh;z-index:5;border-right:0;border-bottom:1px solid var(--line)}nav .legend{display:none}main{padding:16px}.ev{display:block}.ev .when{width:auto;margin-bottom:4px}}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+/* Every text is [中文, English]. Messages are written in English (a US shop); the 中文 view shows the original and a translation. */
+const UI={
+ title:[`一位客户的完整旅程`,`One client's full journey`],
+ lede:[`从 new lead 到常客，到 recurring，到流失，再回来成为常客。21 个月里 Autopilot 做了什么、说了什么、为什么。`,`From new lead to regular, to recurring, to lapsed, and back to regular. What Autopilot did, said and why, over 21 months.`],
+ internal:[`内部资料，请勿发布`,`Internal, do not publish`],
+ back:[`← 返回产品框架`,`← Back to the product framework`],
+ who:{ap:[`Autopilot`,`Autopilot`],cl:[`客户`,`Client`],tm:[`团队 / 店主`,`Team / owner`],sy:[`MoeGo 现有功能`,`Existing MoeGo feature`]},
+ why:[`为什么这样做：`,`Why:`],
+ learned:[`记下的标签：`,`Tags saved:`],
+ cnt:{y:[`算作 Autopilot 新增`,`Counted as added by Autopilot`],x:[`不算`,`Not counted`],c:[`已取消`,`Canceled`]},
+ legend:[
+  [`ap`,[`Autopilot 做的事和发的消息（蓝色气泡）`,`What Autopilot did and sent (blue bubbles)`]],
+  [`cl`,[`客户做的事和回的消息（灰色气泡）`,`What the client did and wrote (grey bubbles)`]],
+  [`tm`,[`前台、美容师或店主`,`Front desk, groomer or owner`]],
+  [`sy`,[`MoeGo 现有功能自动做的`,`Done by an existing MoeGo feature`]]
+ ]
+};
+
+const INTRO={
+ note:[`<b>全部是虚构的。</b>店、客户、狗、对话和日期都是编的，没有用任何真实客户的资料；电话是 555 假号码。店的规模、价格和各种比例参照了三家真实商家的汇总数据。这是“如果产品框架里的能力都做出来”时的样子：其中几步今天还做不到，见最后一节。`,`<b>All of this is invented.</b> The shop, client, dog, conversations and dates are made up; no real client's details were used, and the phone number is a 555 number. The shop's size, prices and rates follow totals from three real merchants. This is how it would look if everything in the product framework were built: a few steps can't be done today; see the last section.`],
+ boxes:[
+  [[`客户`,`The client`],[
+   [`<b>Megan Carter</b>，34 岁，护士，轮班`,`<b>Megan Carter</b>, 34, a nurse on rotating shifts`],
+   [`住在芝加哥西郊，离店 12 分钟车程`,`Lives in Chicago's western suburbs, 12 minutes from the shop`],
+   [`手机 (630) 555-0142 · megan.c@example.com`,`Mobile (630) 555-0142 · megan.c@example.com`],
+   [`营销短信：<b>同意</b>（2025-03-08 在网上预约时勾选，有记录）`,`Marketing texts: <b>yes</b> (ticked in online booking on Mar 8, 2025; recorded)`]
+  ]],
+  [[`宠物`,`The pet`],[
+   [`<b>Biscuit</b>，迷你 Goldendoodle，公，2023 年 1 月生`,`<b>Biscuit</b>, mini goldendoodle, male, born January 2023`],
+   [`32 磅，卷毛，容易打结，建议每 6 周一次`,`32 lb, curly coat that mats easily, every 6 weeks suggested`],
+   [`见生人会紧张`,`Nervous with new people`]
+  ]],
+  [[`店`,`The shop`],[
+   [`<b>Maple Street Dog Spa</b>，店主 Rosa，前台 Tasha`,`<b>Maple Street Dog Spa</b>; owner Rosa, front desk Tasha`],
+   [`美容师 Dana、Priya 等 6 人`,`Six groomers, among them Dana and Priya`],
+   [`每天 9 AM–5 PM；周六要提前约 3 周才有位`,`Open 9 AM–5 PM daily; Saturdays fill about 3 weeks ahead`],
+   [`中型 doodle 全套美容 $95，约 2.5 小时；刷牙 $10；去毛结 $15–30`,`Full groom for a medium doodle $95, about 2.5 hours; teeth brushing $10; de-matting $15–30`]
+  ]],
+  [[`Rosa 给 agent 定的规则`,`Rosa's rules for the agent`],[
+   [`“不主动给折扣。”`,`"No discount unless I say so."`],
+   [`“短信里可以报菜单价，去毛结的费用到店看了再说。”`,`"Menu prices by text are fine; de-matting is priced after we see the dog."`],
+   [`“投诉、健康问题、要找人的，都转给 Tasha。”`,`"Complaints, health questions and anyone asking for a person go to Tasha."`],
+   [`固定限制：有许可才发 · 每人每 7 天最多 1 次新联系 · 退订立即生效`,`Fixed limits: consent first · one new contact per client every 7 days · opt-outs apply at once`]
+  ]]
+ ],
+ path:[[`New lead`,`New lead`],[`新客`,`New client`],[`常客`,`Regular`],[`Recurring`,`Recurring`],[`流失`,`Lapsed`],[`重新成为常客`,`Regular again`]]
+};
+
+const ST=[
+/* ─────────── 1 ─────────── */
+{id:`s1`,t:[`1 New lead`,`1 New lead`],r:[`2025 年 3 月`,`March 2025`],
+ sum:[`晚上在网上找周六的时间，没找到就走了。第二天早上 9 点收到带真实空档的短信，47 分钟后约上。`,`She looks online for a Saturday in the evening, finds none and leaves. At 9 the next morning she gets a text with real openings, and books 47 minutes later.`],
+ ev:[
+ {d:[`2025-03-08 周六`,`Sat, Mar 8, 2025`],h:`8:42 PM`,w:`cl`,b:[
+  {n:[`Megan 在 Google 搜“doodle groomer near me”，点了店的广告，进入网上预约。填了姓名、手机、Biscuit 的品种和体重，选了“Full groom – medium doodle”，勾了“接收短信优惠和提醒”。到选时间那一步，想要周六，最近的周六在 3 周后。她关掉了页面。`,`Megan searches Google for "doodle groomer near me", clicks the shop's ad and opens online booking. She enters her name, mobile, Biscuit's breed and weight, picks "Full groom – medium doodle" and ticks "receive texts with offers and reminders". At the time step she wants a Saturday; the next free one is 3 weeks out. She closes the page.`]},
+  {why:[`系统生成一条 lead：来源 = Google 广告，停在选时间一步，选过的服务已保存。<b>她想要周六这件事没有被保存</b>，agent 只能从“看了哪些天”猜。`,`A lead is created: source = Google ad, stopped at the time step, the picked service saved. <b>That she wanted a Saturday is not saved</b>; the agent can only guess it from the days she looked at.`]}
+ ]},
+ {d:[`2025-03-08 周六`,`Sat, Mar 8, 2025`],h:`8:47 PM`,w:`ap`,l:`New leads`,b:[
+  {n:[`5 分钟后还没预约，进入 New leads。现在已过晚上 7 点，第一条消息排到明早 9:00。`,`Still not booked after 5 minutes, so she enters New leads. It is past 7 PM, so the first message is set for 9:00 the next morning.`]},
+  {why:[`查过：不是老客户的重复档案；有营销短信许可；团队没人联系过她；AI 电话的许可还没解决，所以第一步用短信。`,`Checked: not a duplicate of an existing client; marketing text permission on record; nobody on the team has contacted her; permission for AI calls is unsettled, so the first step is a text.`]}
+ ]},
+ {d:[`2025-03-09 周日`,`Sun, Mar 9, 2025`],h:`9:00 AM`,w:`ap`,l:`New leads`,b:[
+  {m:`a`,x:[`你好 Megan，这里是 Maple Street Dog Spa。谢谢你开始为 Biscuit 预约全套美容（$95）。我这边有周四 3 月 13 日 2:30 PM 或周日 3 月 16 日 10 AM。想要周六？最近的是 3 月 29 日 9 AM。回复你要哪个就行，或在这里预约：maplestreet.example/book。回复 STOP 退订。`,`Hi Megan, it's Maple Street Dog Spa. Thanks for starting a booking for Biscuit's full groom ($95). I have Thu Mar 13 at 2:30 PM or Sun Mar 16 at 10 AM. Need a Saturday? The next one is Mar 29 at 9 AM. Just reply with the one you want, or book here: maplestreet.example/book. Reply STOP to opt out.`]},
+  {m:`c`,t:`9:31 AM`,x:[`$95 是迷你 goldendoodle 的价格吗？他大概 30 磅，耳朵后面有点打结`,`Is $95 the price for a mini goldendoodle? He's about 30 lbs and a bit matted behind the ears`]},
+  {m:`a`,x:[`是的，30 磅算中型 doodle，全套美容 $95，大约 2.5 小时，含洗澡、修剪、指甲和耳朵清洁。耳后的毛结 Dana 会先看一下，需要额外收费（$15–30）的话会先跟你说，再动手。哪一天适合你？`,`Yes: at 30 lbs he's a medium doodle, so the full groom is $95. It takes about 2.5 hours: bath, haircut, nails and ear cleaning. Dana will look at the mats behind his ears first; if they need an extra charge ($15–30) she'll tell you before she starts. Which of those days works for you?`]},
+  {m:`c`,t:`9:47 AM`,x:[`周日可以。以后请发短信，我上班接不了电话`,`Sunday works. Please text from now on, I can't pick up calls at work`]},
+  {m:`a`,x:[`约好了：周日 3 月 16 日 10:00 AM，Biscuit 的全套美容，美容师 Dana，$95。地址是 214 Maple St。以后我只发短信。到时候见！`,`Booked: Sun Mar 16 at 10:00 AM, full groom for Biscuit with Dana, $95. We're at 214 Maple St. I'll keep to texts. See you then!`]},
+  {bk:`y`,x:[`<b>预约 1</b> · 3 月 16 日 · New leads 带来 · lead 进来 13 小时内约上`,`<b>Booking 1</b> · Mar 16 · started by New leads · booked within 13 hours of the lead`]},
+  {tags:[[`只发短信，不打电话`,`Text only, no calls`],[`上班时接不了电话`,`Can't take calls at work`],[`想要周末`,`Wants weekends`],[`来源：Google 广告`,`Source: Google ad`]]},
+  {why:[`“只发短信”是客户自己说的，排在所有规则前面：以后任何 Autopilot 都不会给她打电话。回答客户的问题不算一次“新联系”，所以这几条不占 7 天额度。`,`"Text only" is the client's own word and ranks above every rule: no Autopilot will ever call her. Answering a client is not a "new contact", so these replies don't use the 7-day allowance.`]}
+ ]}
+]},
+/* ─────────── 2 ─────────── */
+{id:`s2`,t:[`2 新客：第一次和第二次到店`,`2 New client: first and second visit`],r:[`2025 年 3–4 月`,`March–April 2025`],
+ sum:[`第一次到店后收到带照片的服务报告和建议的下次日期。到期前一周收到提醒，约了第二次。`,`After the first visit she gets a service report with a photo and a suggested next date. A week before it she gets a reminder and books the second visit.`],
+ ev:[
+ {d:[`2025-03-16 周日`,`Sun, Mar 16, 2025`],h:`10:00 AM`,w:`tm`,b:[
+  {n:[`第一次到店。Dana 发现耳后和腋下有毛结，当面跟 Megan 说了，加 $15。合计 $110。Dana 在记录里写：“teddy bear 脸，耳朵留长；紧张，先让他闻手。”结账时前台没有问下次什么时候来。`,`First visit. Dana finds mats behind the ears and under the legs, tells Megan in person, and adds $15. Total $110. Dana's notes: "teddy bear face, ears long; nervous, let him sniff your hand first." At checkout nobody asks about the next visit.`]}
+ ]},
+ {d:[`2025-03-16 周日`,`Sun, Mar 16, 2025`],h:`1:05 PM`,w:`ap`,l:[`服务报告`,`Service report`],b:[
+  {m:`a`,x:[`Biscuit 今天表现很好 🐾 [照片] Dana 的记录：耳后和腋下有毛结，已处理；皮肤状况好。他这种卷毛建议每 6 周一次，下次大约在 4 月 27 日。想约的时候直接回我，或点这里：maplestreet.example/book`,`Biscuit did great today 🐾 [photo] Dana's notes: mats behind the ears and under the legs, taken care of; skin looks healthy. For a curly coat like his she suggests every 6 weeks, so around Apr 27. Reply here when you want to book, or use maplestreet.example/book`]},
+  {m:`c`,t:`1:12 PM`,x:[`天哪他太可爱了 😍 谢谢！`,`omg he looks so cute 😍 thank you!`]},
+  {why:[`服务报告是到店后的第一步，同一条里给出下次日期。她没有约，agent 不追问：到期前一周“第二次到店”会接手。`,`The service report is the first step after a visit and carries the next date in the same message. She doesn't book, and the agent doesn't push: "second visit" takes over a week before the due date.`]}
+ ]},
+ {d:[`2025-03-17 周一`,`Mon, Mar 17, 2025`],h:`8:00 AM`,w:`sy`,l:`Review Booster`,b:[
+  {n:[`MoeGo 的评价请求照常发出。Megan 回了 5，收到 Google 评价链接。`,`MoeGo's review request goes out as usual. Megan answers 5 and gets the Google review link.`]},
+  {why:[`评价 Autopilot 只跟进<b>没回复</b>的请求。她回了，所以它什么都没做。`,`The review Autopilot only follows up requests with <b>no answer</b>. She answered, so it does nothing.`]}
+ ]},
+ {d:[`2025-04-20 周日`,`Sun, Apr 20, 2025`],h:`10:00 AM`,w:`ap`,l:[`新客第二次到店`,`Second visit`],b:[
+  {m:`a`,x:[`你好 Megan，Biscuit 下周就满 6 周了。Dana 有这两个时间：周日 4 月 27 日 10:00 AM（和上次一样），或周六 5 月 3 日 1:00 PM。要哪个？回复 STOP 退订。`,`Hi Megan, Biscuit will be at 6 weeks next week. Dana has two times: Sun Apr 27 at 10:00 AM, same as last time, or Sat May 3 at 1:00 PM. Which one? Reply STOP to opt out.`]},
+  {m:`c`,t:`12:26 PM`,x:[`27 号吧`,`Apr 27 pls`]},
+  {m:`a`,x:[`约好了：周日 4 月 27 日 10:00 AM，Dana。上次的记录显示 Biscuit 没做过刷牙，加一项 $10，要吗？`,`Booked: Sun Apr 27 at 10:00 AM with Dana. Biscuit hasn't had teeth brushing yet. It's $10 more. Add it?`]},
+  {m:`c`,t:`12:30 PM`,x:[`可以`,`sure`]},
+  {bk:`y`,x:[`<b>预约 2</b> · 4 月 27 日 · “第二次到店”带来 · $95 + 刷牙 $10`,`<b>Booking 2</b> · Apr 27 · started by Second visit · $95 + teeth brushing $10`]},
+  {why:[`她只来过 1 次，到期回访（从第 3 次才开始）管不到她。真实数据里 42% 的新客 180 天内没回来，而且现在没人管这群人。先给上次的美容师和上次的时间。add-on 那一句是在确认里顺带问的，不是另一次联系。`,`With one visit she is not covered by rebooking, which starts at three. In the real data 42% of new clients don't return within 180 days, and nobody covers this group today. Last time's groomer and time come first. The add-on line rides in the confirmation; it is not another contact.`]}
+ ]}
+]},
+/* ─────────── 3 ─────────── */
+{id:`s3`,t:[`3 成为常客`,`3 Becoming a regular`],r:[`2025 年 6–10 月`,`June–October 2025`],
+ sum:[`4 次到店，其中只有 1 次需要 Autopilot。其余是她自己或前台约的，这些不算 Autopilot 的。`,`Four visits, only one of which needs Autopilot. She or the front desk booked the others, and those are not counted for Autopilot.`],
+ ev:[
+ {d:[`2025-04-27 周日`,`Sun, Apr 27, 2025`],h:`10:00 AM`,w:`tm`,b:[
+  {n:[`第二次到店，$105。结账时 Tasha 问了下次，直接约了 6 月 8 日。`,`Second visit, $105. At checkout Tasha asks about the next one and books Jun 8.`]},
+  {bk:`x`,x:[`<b>预约 3</b> · 6 月 8 日 · 前台在结账时约的`,`<b>Booking 3</b> · Jun 8 · booked by the front desk at checkout`]},
+  {why:[`已经有预约的人，任何 Autopilot 都不打扰。`,`No Autopilot contacts a client who already has a booking.`]}
+ ]},
+ {d:[`2025-06-08 周日`,`Sun, Jun 8, 2025`],h:`10:00 AM`,w:`tm`,b:[
+  {n:[`第三次到店，$105。<b>12 个月内 3 次，她现在是常客。</b>这次走得急，没约下次。按她自己的间隔（42 天），到期日是 7 月 20 日。`,`Third visit, $105. <b>Three visits in 12 months: she is now a regular.</b> She leaves in a hurry with nothing booked. On her own gap (42 days) she is due on Jul 20.`]}
+ ]},
+ {d:[`2025-07-17 周四`,`Thu, Jul 17, 2025`],h:`10:00 AM`,w:`ap`,l:[`Fill in openings · 到期回访`,`Fill in openings · rebooking`],b:[
+  {m:`a`,x:[`你好 Megan，Biscuit 这个周日就满 6 周了。Dana 周日 7 月 20 日 10:00 AM 有空，或者周二 7 月 22 日 9:30 AM。要哪个？回复 STOP 退订。`,`Hi Megan, Biscuit reaches 6 weeks this Sunday. Dana is free Sun Jul 20 at 10:00 AM, or Tue Jul 22 at 9:30 AM. Which one? Reply STOP to opt out.`]},
+  {m:`c`,t:`2:48 PM`,x:[`能改到 27 号吗？这个周末我上班`,`can we do the 27th? I'm working this weekend`]},
+  {m:`a`,x:[`可以，Dana 周日 7 月 27 日 10:00 AM 有空。已约好。`,`Yes, Dana is free Sun Jul 27 at 10:00 AM. You're booked.`]},
+  {bk:`y`,x:[`<b>预约 4</b> · 7 月 27 日 · 到期回访带来`,`<b>Booking 4</b> · Jul 27 · started by rebooking`]},
+  {why:[`按她自己的间隔，在到期日前 3 天发，不是固定的 56 天。真实数据里固定 8 周的提醒看不出效果。Rosa 想多填周二，所以第二个选项是周二。`,`Sent 3 days before her own due date, not at a fixed 56 days. In the real data the fixed 8-week reminder shows no clear effect. Rosa wants Tuesdays filled, so the second option is a Tuesday.`]},
+  {tags:[[`隔周周末上班`,`Works every other weekend`]]}
+ ]},
+ {d:[`2025-08-25 周一`,`Mon, Aug 25, 2025`],h:`9:15 PM`,w:`cl`,b:[
+  {n:[`7 月 27 日到店后没约下次。Megan 自己在网上约了 9 月 7 日周日 10:00，Dana。`,`Nothing was booked after the Jul 27 visit. Megan books Sun Sep 7 at 10:00 with Dana online by herself.`]},
+  {bk:`x`,x:[`<b>预约 5</b> · 9 月 7 日 · 她自己在网上约的，之前 7 天内 agent 没联系过她`,`<b>Booking 5</b> · Sep 7 · she booked online herself; no agent contact in the 7 days before`]},
+  {why:[`到期回访原本排在 9 月 4 日发。她先约了，这条消息取消。很多客户本来就会自己回来，所以要有对照组，才知道 Autopilot 多带来了多少。`,`Rebooking was set to write on Sep 4. She booked first, so that message is dropped. Many clients come back by themselves, which is why a comparison group is needed to know what Autopilot adds.`]}
+ ]},
+ {d:[`2025-09-07 → 10-19`,`Sep 7 → Oct 19, 2025`],h:``,w:`tm`,b:[
+  {n:[`9 月 7 日到店，$105，结账时约了 10 月 19 日。10 月 19 日到店，$105。`,`Visit on Sep 7, $105; Oct 19 booked at checkout. Visit on Oct 19, $105.`]},
+  {bk:`x`,x:[`<b>预约 6</b> · 10 月 19 日 · 前台在结账时约的`,`<b>Booking 6</b> · Oct 19 · booked by the front desk at checkout`]}
+ ]}
+]},
+/* ─────────── 4 ─────────── */
+{id:`s4`,t:[`4 Recurring`,`4 Recurring`],r:[`2025 年 10 月 – 2026 年 2 月`,`October 2025 – February 2026`],
+ sum:[`6 次到店、5 个间隔都在 6 到 7 周。agent 邀请她固定下来，她答应了。`,`Six visits with five gaps of 6 to 7 weeks. The agent invites her to a standing spot and she says yes.`],
+ ev:[
+ {d:[`2025-10-22 周三`,`Wed, Oct 22, 2025`],h:`10:00 AM`,w:`ap`,l:`Recurring`,b:[
+  {m:`a`,x:[`你好 Megan，Biscuit 这半年基本都是每 6 周来一次，周日 10 点，找 Dana。要不要我把这个位置固定留给你？每 6 周、周日 10:00、Dana，从 11 月 30 日开始，先排 6 次。哪次不方便可以改或跳过。回复 STOP 退订。`,`Hi Megan, for the past half year Biscuit has come about every 6 weeks, Sundays at 10, with Dana. Shall I hold that spot for you? Every 6 weeks, Sunday 10:00 with Dana, starting Nov 30, six visits to begin with. You can move or skip any of them. Reply STOP to opt out.`]},
+  {m:`c`,t:`11:40 AM`,x:[`要！！这样省事多了。价格一样吗？`,`yes!! that would save me so much hassle. same price?`]},
+  {m:`a`,x:[`一样，全套美容加刷牙 $105。已排好：11 月 30 日、1 月 11 日、2 月 22 日、4 月 5 日、5 月 17 日、6 月 28 日，都是周日 10:00，Dana。每次前 2 天会有提醒。`,`Same price: $105 for the full groom with teeth brushing. All set: Nov 30, Jan 11, Feb 22, Apr 5, May 17 and Jun 28, Sundays at 10:00 with Dana. You'll get a reminder 2 days before each.`]},
+  {bk:`x`,x:[`<b>加入 recurring</b> · 6 次 · 加入本身不算一个 booking`,`<b>Joined a recurring schedule</b> · 6 visits · joining is not counted as a booking`]},
+  {why:[`到店后第 3 天发。她符合“很规律”的定义：至少 5 个间隔，间隔 42 天，都在 7 天误差内；没有 no-show。给的是她已经在用的美容师、星期和时间。距上次联系（7 月 17 日）远超过 7 天。`,`Sent 3 days after a visit. She fits "clockwork": at least 5 gaps, a 42-day gap, all within 7 days of it, and no no-shows. The offer is the groomer, weekday and time she already uses. The last contact (Jul 17) is far more than 7 days back.`]}
+ ]},
+ {d:[`2025-11-30 → 2026-02-22`,`Nov 30, 2025 → Feb 22, 2026`],h:``,w:`tm`,b:[
+  {n:[`三次都按时到店（11 月 30 日、1 月 11 日、2 月 22 日），每次 $105。这四个月 Autopilot 没给她发过任何营销消息，只有 MoeGo 的预约提醒。`,`Three visits on time (Nov 30, Jan 11, Feb 22), $105 each. In these four months Autopilot sends her no marketing message at all; only MoeGo's appointment reminders go out.`]},
+  {why:[`真实数据里，很规律的客户一年流失 11%，全部常客是 26%。recurring 的好处是排期稳、省事，不是多出来的到店。`,`In the real data 11% of clockwork clients stop coming in a year, against 26% of all regulars. A recurring schedule steadies planning and saves work; it does not add visits.`]}
+ ]}
+]},
+/* ─────────── 5 ─────────── */
+{id:`s5`,t:[`5 走向流失`,`5 Sliding away`],r:[`2026 年 3–7 月`,`March–July 2026`],
+ sum:[`三件事叠在一起：美容师请假、一次不满意的修剪、换了工作。agent 每一步都跟了，但她要的时间店里没有。`,`Three things pile up: her groomer goes on leave, one haircut she doesn't like, and a new job. The agent follows up every time, but the shop doesn't have the hours she needs.`],
+ ev:[
+ {d:[`2026-03-16 周一`,`Mon, Mar 16, 2026`],h:``,w:`tm`,b:[
+  {n:[`Dana 开始请病假，预计 6 月回来。Rosa 告诉 agent，并同意由 agent 通知受影响的客户，把预约转给 Priya。`,`Dana starts medical leave and is expected back in June. Rosa tells the agent and agrees that it informs the affected clients and moves their visits to Priya.`]},
+  {why:[`人员安排不在 Growth Agent 范围内，它只是跟着调整自己的外联。它给 Rosa 的信号是：Dana 有 61 位常客，其中 38 位只找过她。`,`Staffing is outside the Growth Agent's scope; it only adapts its own outreach. Its signal to Rosa: Dana has 61 regulars, and 38 of them have only ever seen her.`]}
+ ]},
+ {d:[`2026-03-18 周三`,`Wed, Mar 18, 2026`],h:`10:00 AM`,w:`ap`,l:[`美容师离开 · 交接`,`Groomer away · handover`],b:[
+  {m:`a`,x:[`你好 Megan，有两件事跟你说一下：Dana 请假到 6 月左右；另外 4 月 5 日是复活节，我们休息。Biscuit 那次可以改到周六 4 月 4 日 11:00 AM，由 Priya 来做，可以吗？Dana 关于 Biscuit 的记录 Priya 都能看到。`,`Hi Megan, two things about Biscuit's next visit: Dana is on leave until about June, and Apr 5 is Easter Sunday, when we're closed. Could we move him to Sat Apr 4 at 11:00 AM with Priya? Priya has all of Dana's notes on Biscuit.`]},
+  {m:`c`,t:`1:15 PM`,x:[`好吧。Priya 做 doodle 做得好吗？他见生人会紧张`,`ok I guess. is Priya good with doodles? he's nervous with new people`]},
+  {m:`a`,x:[`这个问题我请 Tasha 来回答你，她更了解。`,`I'll ask Tasha to answer that one. She knows better than I do.`]},
+  {m:`t`,by:`Tasha`,t:`1:52 PM`,x:[`你好 Megan，我是前台 Tasha。Priya 在我们这 4 年了，每周都做好几只 doodle，对紧张的狗很有耐心。你可以早到 10 分钟，让 Biscuit 先认识她一下。`,`Hi Megan, Tasha at the front desk. Priya has been with us 4 years and grooms several doodles every week. She's very patient with nervous dogs. Come 10 minutes early if you like, so Biscuit can meet her first.`]},
+  {m:`c`,t:`2:03 PM`,x:[`好的谢谢，4 号见`,`ok thanks, see you the 4th`]},
+  {why:[`这是关于她已有预约的服务消息，不是营销。“Priya 好不好”是 agent 答不准的判断题，按规则转给 Tasha；转交期间 agent 不说话。`,`This is a service message about a visit she already has, not marketing. "Is Priya good" is a judgement the agent can't make, so by rule it goes to Tasha; the agent stays quiet while it is with her.`]}
+ ]},
+ {d:[`2026-04-04 周六`,`Sat, Apr 4, 2026`],h:`11:00 AM`,w:`tm`,b:[
+  {n:[`到店，Priya，$105。Priya 把脸修得比平时短，耳朵也剪短了。`,`Visit with Priya, $105. Priya cuts the face shorter than usual and trims the ears short.`]}
+ ]},
+ {d:[`2026-04-04 周六`,`Sat, Apr 4, 2026`],h:`6:30 PM`,w:`sy`,l:`Review Booster`,b:[
+  {m:`c`,x:[`3。脸剪得比我要的短很多，耳朵也短了。他看起来像另一只狗`,`3. Face is way shorter than I asked and the ears are short too. He looks like a different dog`]},
+  {n:[`1 到 3 分转给团队。周一 Tasha 给她发了道歉短信，Rosa 决定下次免去毛结费，并把“teddy bear 脸，耳朵留长”设成每次预约都会显示的提醒。4 月 7 日这件事关闭。`,`A score of 1 to 3 goes to the team. On Monday Tasha texts an apology, Rosa decides to waive the next de-matting fee, and "teddy bear face, ears long" becomes an alert shown on every booking. The case is closed on Apr 7.`]},
+  {why:[`投诉没关闭期间，所有 Autopilot 对她暂停。免费用是 Rosa 的决定，不是 agent 的。agent 记下：这位客户对“换美容师”敏感。`,`While the complaint is open, every Autopilot is paused for her. Waiving a fee is Rosa's decision, not the agent's. The agent notes: this client is sensitive to a change of groomer.`]},
+  {tags:[[`只认 Dana`,`Dana only`],[`2026-04 有过一次投诉（已解决）`,`One complaint in 2026-04 (resolved)`],[`修剪：teddy bear 脸，耳朵留长`,`Cut: teddy bear face, ears long`]]}
+ ]},
+ {d:[`2026-05-12 周二`,`Tue, May 12, 2026`],h:`7:20 AM`,w:`cl`,b:[
+  {m:`c`,x:[`17 号的要取消，我换了新工作，那个周末上班`,`need to cancel the 17th, started a new job and I work that weekend`]},
+  {bk:`c`,x:[`5 月 17 日的预约取消`,`The May 17 visit is canceled`]},
+  {m:`a`,t:`9:00 AM`,x:[`没问题，5 月 17 日已取消。恭喜新工作！6 月 28 日那次还给你留着。如果想在那之前补一次，告诉我哪天方便。`,`No problem, May 17 is canceled. Congrats on the new job! Jun 28 is still held for you. If you'd like a visit before then, tell me which day suits you.`]},
+  {why:[`“取消后没再约”这个触发<b>没有</b>启动，因为她还有 6 月 28 日的预约。早上 7:20 的消息等到 9:00 才回，只是回答，不是新联系。`,`The "canceled and nothing booked" trigger does <b>not</b> fire, because she still has Jun 28. The 7:20 AM message is answered at 9:00; it is an answer, not a new contact.`]}
+ ]},
+ {d:[`2026-06-14 周日`,`Sun, Jun 14, 2026`],h:`10:00 AM`,w:`ap`,l:[`Schedule 续约`,`Schedule renewal`],b:[
+  {m:`a`,x:[`你好 Megan，Biscuit 的固定档期只剩 6 月 28 日这一次了。好消息是 Dana 已经回来了，那天是她做。要不要按原样再续 6 次？回复 STOP 退订。`,`Hi Megan, Biscuit's standing schedule has one visit left, on Jun 28. Good news: Dana is back and will be the one grooming him that day. Shall I renew it as is for six more visits? Reply STOP to opt out.`]},
+  {n:[`没有回复。`,`No reply.`]}
+ ]},
+ {d:[`2026-06-22 周一`,`Mon, Jun 22, 2026`],h:`12:10 PM`,w:`cl`,b:[
+  {m:`c`,x:[`抱歉，28 号也去不了，新的班表周日基本都不行。等稳定下来我再联系你们`,`sorry, can't do the 28th either. Sundays basically don't work anymore with my new schedule. I'll reach out when things settle`]},
+  {bk:`c`,x:[`6 月 28 日的预约取消。固定档期结束，没有续。`,`The Jun 28 visit is canceled. The schedule ends without a renewal.`]},
+  {m:`a`,x:[`明白，6 月 28 日已取消。平日或周六会不会好一些？我们最晚的开始时间是下午 2:30。`,`Understood, Jun 28 is canceled. Would a weekday or a Saturday be easier? Our latest start is 2:30 PM.`]},
+  {m:`c`,t:`12:31 PM`,x:[`我 5 点半才下班，所以平日不行。周六也许可以，但你们周六从来没位置。先不约了`,`I get off at 5:30 so weekdays are out. Saturdays maybe, but you never have any. not now`]},
+  {m:`a`,x:[`好的，不打扰你。我大约一个月后再问一次，如果有周六的位置会一起告诉你。`,`OK, I'll leave you be. I'll check back once in about a month, and tell you if a Saturday has opened up.`]},
+  {why:[`这是“暂时不”，没给日期：所有 Autopilot 对她安静，约一个月后只回访一次，并且提到她说过的话。<b>她真正的原因是时间</b>：下班 5:30，店 5 点关门，周六要提前 3 周。这不是一条消息能解决的。`,`This is "not now" with no date: every Autopilot goes quiet for her, with one check-back in about a month that mentions what she said. <b>Her real reason is hours</b>: she gets off at 5:30, the shop closes at 5, and Saturdays book 3 weeks out. No message can fix that.`]},
+  {tags:[[`周日不行`,`Sundays don't work`],[`5:30 PM 下班`,`Off work at 5:30 PM`],[`想要周六或晚上`,`Wants Saturdays or evenings`],[`暂时不：约 7 月 22 日回访一次`,`Not now: one check-back around Jul 22`]]}
+ ]},
+ {d:[`2026-06-29 周一`,`Mon, Jun 29, 2026`],h:``,w:`ap`,l:[`转交给店主的信号`,`Signal passed to the owner`],b:[
+  {n:[`每周报告里给 Rosa 的一条信号（不带方案）：“这个季度有 9 位客户说下班后来不及，其中 4 位是常客；周六平均要提前 19 天才有位。”`,`One signal for Rosa in the weekly report, with no proposal: "This quarter 9 clients said they can't make it after work, 4 of them regulars; Saturdays are booked 19 days ahead on average."`]},
+  {why:[`营业时间和排班是店主的事。agent 只给证据和规模。`,`Opening hours and staffing are the owner's business. The agent gives the evidence and its size only.`]}
+ ]},
+ {d:[`2026-07-22 周三`,`Wed, Jul 22, 2026`],h:`10:00 AM`,w:`ap`,l:[`回访（上次说“暂时不”）`,`Check-back (after "not now")`],b:[
+  {m:`a`,x:[`你好 Megan，按上次说的来问一下。有两个周六放出来了：8 月 8 日 9:00 AM 和 8 月 22 日 9:00 AM，都是 Dana。Biscuit 上次美容是 4 月 4 日。要留一个吗？回复 STOP 退订。`,`Hi Megan, checking back as I said I would. Two Saturdays have opened up: Aug 8 at 9:00 AM and Aug 22 at 9:00 AM, both with Dana. Biscuit's last groom was Apr 4. Want one? Reply STOP to opt out.`]},
+  {n:[`没有回复。（agent 不知道的是：Megan 6 月找了一位上门的流动美容师，晚上 6 点到家里来，$125。）`,`No reply. (What the agent can't know: in June Megan found a mobile groomer who comes to her home at 6 PM, for $125.)`]},
+  {why:[`只回访一次，说到做到。没回复就结束，不再追。7 月 3 日起她离开已超过 90 天，状态变成<b>流失</b>。`,`One check-back, as promised. With no reply it ends there; no chasing. Since Jul 3 she has been away more than 90 days, so her status is <b>lapsed</b>.`]}
+ ]}
+]},
+/* ─────────── 6 ─────────── */
+{id:`s6`,t:[`6 流失，然后回来`,`6 Lapsed, then back`],r:[`2026 年 7–10 月`,`July–October 2026`],
+ sum:[`agent 没有每月发一条“想你了”。它等到店里有了她要的东西，才联系她。`,`The agent does not send a monthly "we miss you". It waits until the shop has what she asked for, and then writes.`],
+ ev:[
+ {d:[`2026-07 → 09`,`Jul → Sep 2026`],h:``,w:`ap`,l:`Win back`,b:[
+  {n:[`Megan 在流失名单上。Win back 每个工作日联系 8 位，以前来得最勤的排前面，她排得靠前。但 agent 把她往后放了。`,`Megan is on the lapsed list. Win back contacts 8 clients a weekday, most frequent former visitors first, and she ranks high. But the agent holds her back.`]},
+  {why:[`她的标签写着原因：要周六或晚上。店里现在没有，这时候发消息只会再被拒绝一次，还可能换来退订。真实数据里，泛泛的群发短信只多带回约 1% 的流失客户。`,`Her tags hold the reason: she needs Saturdays or evenings. The shop has neither, so a message now would only get a second "no", and maybe an opt-out. In the real data, generic mass texts brought back about 1 more lapsed client in 100.`]}
+ ]},
+ {d:[`2026-09-21 周一`,`Mon, Sep 21, 2026`],h:``,w:`tm`,b:[
+  {n:[`Rosa 决定：10 月 1 日起周四开到晚上 8 点，周六开到下午 6 点。她在对话里告诉了 agent。`,`Rosa decides: from Oct 1 the shop stays open until 8 PM on Thursdays and until 6 PM on Saturdays. She tells the agent in chat.`]},
+  {m:`a`,x:[`记下了。有 14 位客户说过下班后来不及或想要周六，其中 6 位已经流失。新时间开放后，要我先联系这 14 位吗？每人一条短信，带具体空档，不带折扣。`,`Noted. 14 clients have said they can't come after work or want Saturdays; 6 of them have lapsed. Once the new hours start, shall I write to these 14 first? One text each, with real openings and no discount.`]},
+  {m:`t`,by:`Rosa`,x:[`好，发吧。`,`Yes, go ahead.`]},
+  {why:[`这是一个短期 plan（补名单）：一批固定的人，每人一条，人数在同意前就知道。它把“客户说过的原因”和“店里刚变的事实”连了起来。`,`This is a short-term plan of the catch-up kind: a fixed list, one message each, the count known before the yes. It joins "the reason a client gave" with "a fact that just changed at the shop".`]}
+ ]},
+ {d:[`2026-10-06 周二`,`Tue, Oct 6, 2026`],h:`5:45 PM`,w:`ap`,l:`Win back`,b:[
+  {m:`a`,x:[`你好 Megan，这里是 Maple Street Dog Spa。上次你说周日不行、5 点半才下班。现在我们周四开到晚上 8 点，周六开到 6 点，Dana 也回来了。她有：周四 10 月 15 日 5:45 PM，或周六 10 月 17 日 3:30 PM。哪个适合 Biscuit？回复 STOP 退订。`,`Hi Megan, it's Maple Street Dog Spa. Last time you said Sundays don't work and you're off at 5:30. We're now open until 8 PM on Thursdays and until 6 on Saturdays, and Dana is back. She has Thu Oct 15 at 5:45 PM or Sat Oct 17 at 3:30 PM. Would either work for Biscuit? Reply STOP to opt out.`]},
+  {m:`c`,t:`6:22 PM`,x:[`哇。说实话我这几个月在用一个上门的美容师，但她刚涨到 $140，还放了我两次鸽子。Dana 真的回来了？周四 15 号可以。不过他现在毛挺长的，8 月之后就没弄过`,`oh wow. honestly I've been using a mobile groomer but she just went up to $140 and cancelled on me twice. Is Dana really back? Thu the 15th works. He's pretty overgrown tho, hasn't been done since August`]},
+  {m:`a`,x:[`真的，Dana 6 月就回来了。已约好：周四 10 月 15 日 5:45 PM，Dana，全套美容加刷牙 $105，大约 8 点可以接。如果有毛结，Dana 会先给你看；Rosa 上次说过这次的去毛结费免了。Dana 的记录还在：teddy bear 脸，耳朵留长。`,`Really: Dana has been back since June. You're booked: Thu Oct 15 at 5:45 PM with Dana, full groom with teeth brushing, $105, pick-up around 8. If there are mats Dana will show you first; Rosa said last time that this de-matting is on us. Dana's notes are still here: teddy bear face, ears long.`]},
+  {m:`c`,t:`6:29 PM`,x:[`你们还记得 🥹 到时见`,`you remembered 🥹 see you then`]},
+  {bk:`y`,x:[`<b>预约 7</b> · 10 月 15 日 · Win back 带来 · 没有折扣`,`<b>Booking 7</b> · Oct 15 · started by Win back · no discount`]},
+  {why:[`只发短信（她说过）；在她下班后、晚上 7 点前发；开头就说她自己讲过的原因；给的是她要的时间和她认的美容师；没有折扣（Rosa 的规则）。免去毛结费是 4 月 Rosa 自己的决定，agent 只是记得。`,`Text only, as she asked; sent after her work and before 7 PM; opens with the reason she gave herself; offers the hours she wanted and the groomer she trusts; no discount (Rosa's rule). Waiving the de-matting fee was Rosa's own decision in April; the agent only remembered it.`]},
+  {tags:[[`流失原因：营业时间 + 换美容师`,`Reason for lapsing: opening hours + change of groomer`],[`期间用了上门美容师（$140，不稳定）`,`Used a mobile groomer meanwhile ($140, unreliable)`],[`现在偏好：周四晚上`,`Now prefers: Thursday evenings`]]}
+ ]}
+]},
+/* ─────────── 7 ─────────── */
+{id:`s7`,t:[`7 重新成为常客`,`7 Regular again`],r:[`2026 年 10–12 月`,`October–December 2026`],
+ sum:[`回来后的两次到店。agent 不急着再邀请 recurring，先等新的节奏稳定。`,`Two visits after coming back. The agent is in no hurry to invite her to a schedule again; it waits for the new rhythm to settle.`],
+ ev:[
+ {d:[`2026-10-15 周四`,`Thu, Oct 15, 2026`],h:`5:45 PM`,w:`tm`,b:[
+  {n:[`到店，Dana。全套美容 $95 + 刷牙 $10 = $105，去毛结按 Rosa 说的免了。<b>过去 12 个月 6 次到店，最近一次又回到 120 天内：按定义她又是常客了。</b>`,`Visit with Dana. Full groom $95 + teeth brushing $10 = $105; de-matting waived as Rosa said. <b>Six visits in the past 12 months, and one within the last 120 days again: by the rule she is a regular again.</b>`]}
+ ]},
+ {d:[`2026-10-15 周四`,`Thu, Oct 15, 2026`],h:`8:10 PM`,w:`ap`,l:[`服务报告`,`Service report`],b:[
+  {n:[`晚上 7 点后不主动发消息，报告排到第二天早上。`,`Nothing is sent on the agent's initiative after 7 PM, so the report waits until the next morning.`]}
+ ]},
+ {d:[`2026-10-16 周五`,`Fri, Oct 16, 2026`],h:`9:00 AM`,w:`ap`,l:[`服务报告`,`Service report`],b:[
+  {m:`a`,x:[`Biscuit 回来了，还是那么乖 🐾 [照片] Dana 的记录：背上和腿上有毛结，已梳开，没有剃。6 周后是 11 月 26 日，那天是感恩节，我们休息。Dana 周四 11 月 19 日 5:45 PM 或 12 月 3 日 5:45 PM 有空，要留一个吗？`,`Biscuit is back and as sweet as ever 🐾 [photo] Dana's notes: mats on his back and legs, brushed out, no shaving needed. Six weeks from now is Nov 26, which is Thanksgiving, and we're closed. Dana has Thu Nov 19 at 5:45 PM or Thu Dec 3 at 5:45 PM. Want one?`]},
+  {m:`c`,t:`12:05 PM`,x:[`19 号。他终于又像他自己了 😭`,`the 19th. he finally looks like himself again 😭`]},
+  {m:`a`,x:[`约好了：周四 11 月 19 日 5:45 PM，Dana。`,`Booked: Thu Nov 19 at 5:45 PM with Dana.`]},
+  {bk:`y`,x:[`<b>预约 8</b> · 11 月 19 日 · 服务报告里的建议带来`,`<b>Booking 8</b> · Nov 19 · started by the suggestion in the service report`]},
+  {why:[`agent 查了休息日，避开感恩节。刚回来的客户最容易再走，所以这次不等到到期，在报告里直接给时间。`,`The agent checked the closed days and avoided Thanksgiving. A client who has just come back is the most likely to leave again, so this time it doesn't wait for the due date and offers times in the report itself.`]}
+ ]},
+ {d:[`2026-11-19 周四`,`Thu, Nov 19, 2026`],h:`5:45 PM`,w:`tm`,b:[
+  {n:[`到店，$105。结账时 Tasha 约了 2027 年 1 月 7 日周四 5:45 PM。Megan 第二天在 Google 留了 5 星评价，提到了 Dana 和周四晚上的新时间。`,`Visit, $105. At checkout Tasha books Thu Jan 7, 2027 at 5:45 PM. The next day Megan leaves a 5-star Google review that mentions Dana and the new Thursday evening hours.`]},
+  {bk:`x`,x:[`<b>预约 9</b> · 2027 年 1 月 7 日 · 前台在结账时约的`,`<b>Booking 9</b> · Jan 7, 2027 · booked by the front desk at checkout`]}
+ ]},
+ {d:[`2026-12-17 周四`,`Thu, Dec 17, 2026`],h:[`今天`,`Today`],w:`ap`,l:[`状态`,`Status`],b:[
+  {n:[`常客，有下一次预约，所以没有任何 Autopilot 在联系她。Recurring 邀请还不会发：新节奏（周四晚上）只有 2 次到店，要等至少 5 个稳定的间隔。agent 给 Rosa 的备注：她上次的固定档期是因为时间不合适才断的，下次邀请时先确认周四晚上能不能长期留给她。`,`A regular with a next visit booked, so no Autopilot is contacting her. No recurring invite yet: the new rhythm (Thursday evenings) has only two visits, and it takes at least five steady gaps. The agent's note for Rosa: her last schedule broke because the hours stopped fitting, so before the next invite, confirm that a Thursday evening can be held for her long term.`]}
+ ]}
+]}
+];
+
+const LEDGER={
+ t:[`8 账本：哪些预约算 Autopilot 的`,`8 The ledger: which bookings count for Autopilot`],
+ p:[`按产品框架第 4 节建议的口径：预约发生在 agent 发起的对话里，或在 agent 最后一次联系后 7 天内，才算。这些口径还没定。`,`By the rules proposed in section 4 of the product framework: a booking counts if it happened in a conversation the agent started, or within 7 days of the agent's last contact. These rules are not decided yet.`],
+ head:[[`到店日`,`Visit date`],[`怎么约上的`,`How it was booked`],[`金额`,`Value`],[`算 Autopilot 的？`,`Counted for Autopilot?`]],
+ rows:[
+  [`y`,`2025-03-16`,[`New leads 的短信`,`Text from New leads`],`$110`,[`算`,`Yes`]],
+  [`y`,`2025-04-27`,[`“第二次到店”的短信`,`Text from Second visit`],`$105`,[`算`,`Yes`]],
+  [`x`,`2025-06-08`,[`前台在结账时约`,`Front desk at checkout`],`$105`,[`不算`,`No`]],
+  [`y`,`2025-07-27`,[`到期回访的短信`,`Text from rebooking`],`$105`,[`算`,`Yes`]],
+  [`x`,`2025-09-07`,[`她自己在网上约`,`She booked online herself`],`$105`,[`不算`,`No`]],
+  [`x`,`2025-10-19`,[`前台在结账时约`,`Front desk at checkout`],`$105`,[`不算`,`No`]],
+  [`x`,`2025-11-30`,[`Recurring（agent 邀请的）`,`Recurring (invited by the agent)`],`$105`,[`不算：加入本身不算 booking。<b>之后每次到店算不算，待定</b>`,`No: joining is not a booking. <b>Whether each later visit counts is open</b>`]],
+  [`x`,`2026-01-11`,`Recurring`,`$105`,[`同上`,`Same`]],
+  [`x`,`2026-02-22`,`Recurring`,`$105`,[`同上`,`Same`]],
+  [`x`,`2026-04-04`,[`Recurring，改期并换了美容师`,`Recurring, moved and with another groomer`],`$105`,[`不算：改期不是新预约`,`No: a moved visit is not a new booking`]],
+  [`c`,`2026-05-17`,[`Recurring，客户取消`,`Recurring, canceled by the client`],`–`,`–`],
+  [`c`,`2026-06-28`,[`Recurring，客户取消`,`Recurring, canceled by the client`],`–`,`–`],
+  [`y`,`2026-10-15`,[`Win back 的短信`,`Text from Win back`],`$105`,[`算`,`Yes`]],
+  [`y`,`2026-11-19`,[`服务报告里的建议`,`Suggestion in the service report`],`$105`,[`算`,`Yes`]],
+  [`x`,`2027-01-07`,[`前台在结账时约（未到店）`,`Front desk at checkout (upcoming)`],`$105`,[`不算`,`No`]]
+ ],
+ after:[
+  [`<b>21 个月：12 次到店，$1,265。</b>其中 5 次算 Autopilot 的，$530。`,`<b>21 months: 12 visits, $1,265.</b> Five of them count for Autopilot, $530.`],
+  [`<b>这 5 次不等于“多出来的 5 次”。</b>没有 Autopilot 她也可能自己约上其中几次（9 月 7 日那次她就是自己约的）。所以每个 Autopilot 要留一组不发消息的人，按那一组的预约率扣掉“本来就会来”的部分。如果 Megan 被随机分进了对照组，她就不会收到那条消息。`,`<b>These five are not "five extra visits".</b> Without Autopilot she might have booked some of them herself, as she did on Sep 7. So each Autopilot keeps a group that gets no message, and the "would have come anyway" part is taken out at that group's booking rate. Had Megan been drawn into the comparison group, she would not have got that message.`],
+  [`<b>没有 Autopilot 会怎样，只能说可能：</b>真实数据里，Nick 的店 8 周 224 个 lead 有 45 个没约也没人回；42% 的新客 180 天内没回来；取消后没再约的客户，员工 3 天内只跟进了 237 次里的 18 次。Megan 在这三个地方都可能掉下去。`,`<b>What would have happened without Autopilot can only be called likely:</b> in the real data, 45 of 224 leads in 8 weeks at Nick's shop got no booking and no reply; 42% of new clients did not return within 180 days; and after a cancellation with nothing booked, staff followed up within 3 days in 18 of 237 cases. Megan could have dropped out at each of these three points.`]
+ ]
+};
+const GAPS={
+ t:[`9 这个故事里今天还做不到的`,`9 What this story needs that can't be done today`],
+ items:[
+  [`<b>真实空档。</b>每条消息里的“周四 5:45 PM，Dana”都需要实时可约时间。现在的数据只能说“这周大约空 15 个”。`,`<b>Real openings.</b> Every "Thu 5:45 PM with Dana" needs live bookable times. Today's data can only say "about 15 open this week".`],
+  [`<b>从对话里记标签。</b>“只发短信”“5:30 下班”“只认 Dana”是整个故事的关键。现在没有任何字段存这些；AI Receptionist 有没有在做，待确认。`,`<b>Tags from conversations.</b> "Text only", "off at 5:30" and "Dana only" carry the whole story. No field holds them today; whether the AI Receptionist does this is to be confirmed.`],
+  [`<b>她想要哪天。</b>网上预约中途离开时，想要的日期几乎没被保存。`,`<b>The day she wanted.</b> When someone leaves online booking, the day they wanted is almost never saved.`],
+  [`<b>服务报告和照片。</b>MoeGo 现有的报告功能和照片存在哪，待确认。`,`<b>Service report and photo.</b> MoeGo's existing report feature, and where photos are kept, are to be confirmed.`],
+  [`<b>人员和营业时间的变化怎么告诉 agent。</b>故事里是 Rosa 在对话里说的。理想情况是 AM（Assistant manager）自动传过来。`,`<b>How staff and opening-hour changes reach the agent.</b> In the story Rosa says so in chat. Ideally the AM (Assistant manager) passes them on automatically.`],
+  [`<b>agent 自己的联系日志和预约标记。</b>没有它们，7 天限制和上面的账本都无法实现。`,`<b>The agent's own contact log and the mark on bookings.</b> Without them neither the 7-day limit nor the ledger above can exist.`],
+  [`<b>几个没定的口径：</b>Recurring 之后的每次到店算不算；服务报告和“美容师请假”的通知算不算营销；晚上 7 点后客户发来消息，agent 能不能马上回。`,`<b>Rules not yet decided:</b> whether each visit on a recurring schedule counts; whether a service report or a "groomer on leave" notice is marketing; whether the agent may answer at once when a client writes after 7 PM.`],
+  [`<b>agent 看不到的事。</b>她去了别家这件事，只有她自己说了才知道。Autopilot 能做的是把她说的原因记住，等条件变了再联系。`,`<b>What the agent can't see.</b> That she went elsewhere is known only once she says so. What Autopilot can do is remember the reason she gave and write again when things change.`]
+ ]
+};
+
+let L=0;
+const T=x=>typeof x===`string`?x:x[L];
+function msg(b){
+ const o=b.x[1],z=b.x[0];
+ const by=b.m===`a`?`Autopilot`:b.m===`t`?(b.by||`Team`):`Megan`;
+ return `<div class="m ${b.m}"><span class="by">${by}${b.t?` · ${b.t}`:``}</span><span class="o">${o}</span>${L===0?`<span class="tr">${z}</span>`:``}</div>`;
+}
+function body(bs){
+ let h=``,chat=[];
+ const flush=()=>{if(chat.length){h+=`<div class="chat">${chat.join(``)}</div>`;chat=[]}};
+ for(const b of bs){
+  if(b.m){chat.push(msg(b));continue}
+  flush();
+  if(b.n)h+=`<div class="n">${T(b.n)}</div>`;
+  else if(b.why)h+=`<div class="why"><b>${T(UI.why)}</b> ${T(b.why)}</div>`;
+  else if(b.bk)h+=`<div class="bk ${b.bk}"><span class="pill">${T(UI.cnt[b.bk])}</span><span>${T(b.x)}</span></div>`;
+  else if(b.tags)h+=`<div class="tags">${T(UI.learned)} ${b.tags.map(t=>`<span>${T(t)}</span>`).join(``)}</div>`;
+ }
+ flush();return h;
+}
+function render(){
+ document.documentElement.lang=L?`en`:`zh`;document.title=T(UI.title);
+ const secs=[...ST.map(s=>[s.id,s.t,s.r]),[`ledger`,LEDGER.t],[`gaps`,GAPS.t]];
+ document.getElementById(`nav`).innerHTML=
+  `<a class="back" href="index.html">${T(UI.back)}</a><div class="brand">${T(UI.title)}</div><div class="internal">${T(UI.internal)}</div>`+
+  `<div class="lang"><button data-l="0" class="${L===0?`on`:``}">中文</button><button data-l="1" class="${L===1?`on`:``}">English</button></div>`+
+  `<a href="#intro">${L?`0 Who is who`:`0 人物和店`}</a>`+
+  secs.map(s=>`<a href="#${s[0]}">${T(s[1])}${s[2]?`<small>${T(s[2])}</small>`:``}</a>`).join(``)+
+  `<div class="legend">`+UI.legend.map(g=>`<div><span class="who ${g[0]}">${T(UI.who[g[0]])}</span><br>${T(g[1])}</div>`).join(``)+`</div>`;
+ document.getElementById(`main`).innerHTML=
+  `<h1>${T(UI.title)}</h1><p class="lede">${T(UI.lede)}</p>`+
+  `<section id="intro"><div class="note">${T(INTRO.note)}</div>`+
+  `<div class="path">`+INTRO.path.map(p=>`<span>${T(p)}</span>`).join(`<i>→</i>`)+`</div>`+
+  `<div class="grid">`+INTRO.boxes.map(b=>`<div class="box"><b class="t">${T(b[0])}</b>${b[1].map(x=>`<div>${T(x)}</div>`).join(``)}</div>`).join(``)+`</div></section>`+
+  ST.map(s=>`<section id="${s.id}"><h2>${T(s.t)}</h2><p class="sum">${T(s.r)} · ${T(s.sum)}</p>`+
+   s.ev.map(e=>`<div class="ev"><div class="when"><b>${T(e.d)}</b>${T(e.h||``)}</div><div class="what"><span class="who ${e.w}">${T(UI.who[e.w])}${e.l?` · ${T(e.l)}`:``}</span>${body(e.b)}</div></div>`).join(``)+`</section>`).join(``)+
+  `<section id="ledger"><h2>${T(LEDGER.t)}</h2><p class="sum">${T(LEDGER.p)}</p><div class="tw"><table><thead><tr>${LEDGER.head.map(h=>`<th>${T(h)}</th>`).join(``)}</tr></thead><tbody>`+
+   LEDGER.rows.map(r=>`<tr class="${r[0]}">${r.slice(1).map(c=>`<td>${T(c)}</td>`).join(``)}</tr>`).join(``)+`</tbody></table></div><ul>${LEDGER.after.map(a=>`<li>${T(a)}</li>`).join(``)}</ul></section>`+
+  `<section id="gaps"><h2>${T(GAPS.t)}</h2><ul>${GAPS.items.map(a=>`<li>${T(a)}</li>`).join(``)}</ul></section>`;
+ spy();
+}
+function spy(){
+ let cur=`intro`;
+ for(const s of document.querySelectorAll(`section`)){if(s.getBoundingClientRect().top<120)cur=s.id}
+ document.querySelectorAll(`#nav a`).forEach(a=>a.classList.toggle(`cur`,a.getAttribute(`href`)===`#`+cur));
+}
+document.getElementById(`nav`).addEventListener(`click`,e=>{const b=e.target.closest(`button[data-l]`);if(b){L=+b.dataset.l;const y=scrollY;render();scrollTo(0,y)}});
+addEventListener(`scroll`,spy,{passive:true});
+render();
+</script>
+</body>
+</html>
