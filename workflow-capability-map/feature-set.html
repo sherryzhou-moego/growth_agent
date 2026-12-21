@@ -84,13 +84,13 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f1"><h3><span class="num">1</span><span>Adding and changing Autopilots</span></h3><p class="what">The owner changes things by hand in the Growth Agent interface, or just tells the agent. Nothing runs until the owner switches it on.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>A Growth Agent interface, not the Workflow editor, where the owner sees and edits every Autopilot.</td><td class="n">No</td></tr>
-<tr><td>The owner can change by hand who it goes to, when, and what the message says.</td><td class="y">Yes</td></tr>
+<tr><td><mark class="fx">A Growth Agent interface, not the Workflow editor</mark>, where the owner sees and edits every Autopilot.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner can change by hand</mark> who it goes to, when, and what the message says.</td><td class="y">Yes</td></tr>
 <tr><td>Every Autopilot is a draft until the owner switches it on.</td><td class="y">Yes</td></tr>
-<tr><td>The owner talks to the agent, and the agent turns what he says into an Autopilot, including one the interface has no option for.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner talks to the agent, and the agent turns what he says into an Autopilot, including one the interface has no option for.</mark></td><td class="n">No</td></tr>
 <tr><td>The system makes sure the agent only writes drafts: it cannot switch an Autopilot on.</td><td class="n">No</td></tr>
-<tr><td>The owner can change a running Autopilot by chat, and before confirming he sees what the change does to clients already in it.</td><td class="n">No</td></tr>
-<tr><td>The agent proposes new Autopilots or changes on its own, based on results. The owner still switches each one on.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner can change a running Autopilot by chat, and before confirming he sees what the change does to clients already in it.</mark></td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The agent proposes new Autopilots or changes on its own, based on results</mark>. The owner still switches each one on.</td><td class="n">No</td></tr>
 </tbody></table>
 <div class="lbl">In Nick's shop</div><p class="exm">Nick says "remind clients who are due and have not booked, but not too often". The agent comes back with a new Autopilot; Nick switches it on. Later the agent tells him few people answer after the second win-back message and suggests cutting it short.</p>
 <div class="oq"><b>Open questions</b><ul><li>The chat screen between the owner and the agent. The document does not cover it.</li><li>What happens to clients who are halfway through when an Autopilot is changed.</li></ul></div>
@@ -98,12 +98,12 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f2"><h3><span class="num">2</span><span>Who goes into which Autopilot</span></h3><p class="what">The agent keeps watching every client and decides who belongs in which Autopilot now, or in none. The owner can also pick his own group.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>Each Autopilot has a fixed rule for who comes in, and starts on a schedule or when something happens. The owner can change the rule.</td><td class="y">Yes</td></tr>
-<tr><td>The agent does the sorting: every day it looks at the client list and decides who goes into which Autopilot, not only by fixed rules.</td><td class="n">No</td></tr>
-<tr><td>"Due" follows each pet's own rhythm: its own usual interval once it has 3 or more visits, otherwise a table by breed and coat.</td><td class="n">No</td></tr>
-<tr><td>One skip list before anything is sent: clients with a future booking, an open complaint, a conversation going on with staff or the AI receptionist, clients on the blocklist, and pets that have died.</td><td class="n">No</td></tr>
-<tr><td>The owner can ask the agent for a list of his own, or pick conditions himself. The agent can find groups the interface has no condition for.</td><td class="n">No</td></tr>
-<tr><td>Information tags (part 3) work as conditions.</td><td class="n">No</td></tr>
+<tr><td>Each Autopilot has a <mark class="fx">fixed rule for who comes in, and starts on a schedule or when something happens. The owner can change the rule.</mark></td><td class="y">Yes</td></tr>
+<tr><td>The agent does the sorting: <mark class="fx">every day it looks at the client list and decides who goes into which Autopilot, not only by fixed rules.</mark></td><td class="n">No</td></tr>
+<tr><td><mark class="fx">"Due" follows each pet's own rhythm</mark>: its own usual interval once it has 3 or more visits, otherwise a table by breed and coat.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">One skip list before anything is sent</mark>: clients with a future booking, an open complaint, a conversation going on with staff or the AI receptionist, clients on the blocklist, and pets that have died.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner can ask the agent for a list of his own, or pick conditions himself</mark>. The agent can find groups the interface has no condition for.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">Information tags (part 3) work as conditions</mark>.</td><td class="n">No</td></tr>
 <tr><td>Marketing texts go only to clients who clearly agreed to get them.</td><td class="y">Yes</td></tr>
 </tbody></table>
 <div class="lbl">In Nick's shop</div><p class="exm">Biscuit comes every 6 weeks, so he enters "Due-for-groom rebooking" in week 5, not after a fixed 8 weeks. A client who already has a booking is skipped by every Autopilot. Nick asks for "everyone who had de-shedding last month" and gets the list.</p>
@@ -112,11 +112,11 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f3"><h3><span class="num">3</span><span>Remembering what clients said</span></h3><p class="what">What clients say in texts and calls becomes a few short tags on their profile, used every time the shop contacts them.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>Staff can tag a client profile by hand, and an Autopilot can add a tag as one of its steps.</td><td class="y">Yes</td></tr>
-<tr><td>The agent reads what clients say and saves it as tags. It can create a new tag when none fits.</td><td class="n">No</td></tr>
-<tr><td>The owner sees every tag with the client's own words, and can change or delete it.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">Staff can tag a client profile by hand</mark>, and an Autopilot can add a tag as one of its steps.</td><td class="y">Yes</td></tr>
+<tr><td><mark class="fx">The agent reads what clients say and saves it as tags</mark>. <mark class="fx">It can create a new tag when none fits</mark>.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner sees every tag with the client's own words</mark>, and can change or delete it.</td><td class="n">No</td></tr>
 <tr><td>Long-term memory: what a client said in any conversation is remembered and used in every later contact.</td><td class="n">No</td></tr>
-<tr><td>Tags are used everywhere: who goes into which Autopilot, what the message says, which channel, how the AI replies, and how results are split.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">Tags are used everywhere: who goes into which Autopilot, what the message says, which channel, how the AI replies, and how results are split</mark>.</td><td class="n">No</td></tr>
 <tr><td>The owner can ask the agent which clients have a tag, or ask it to tag a client for him.</td><td class="n">No</td></tr>
 <tr><td>A client who wants to stop can opt out for good.</td><td class="y">Yes</td></tr>
 <tr><td>A client can also say "not now": muted for 30 days, then asked once.</td><td class="n">No</td></tr>
@@ -127,12 +127,12 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f4"><h3><span class="num">4</span><span>What the message says</span></h3><p class="what">Each time a client is contacted, the agent uses everything it knows to decide what to say this time.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>A fixed template with the client's and pet's names filled in, sent by text or email. The owner can edit the template.</td><td class="y">Yes</td></tr>
-<tr><td>The agent writes each message for one client at the moment it is sent, from the template, what is known about the client, the tags and the memory.</td><td class="n">No</td></tr>
-<tr><td>The owner says what he prefers in his own words, whatever it is, and the agent follows it in every message.</td><td class="n">No</td></tr>
-<tr><td>The owner can ask the agent to write or rewrite a template and tell it the tone he wants.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">A fixed template with the client's and pet's names filled in, sent by text or email. The owner can edit the template</mark>.</td><td class="y">Yes</td></tr>
+<tr><td>The agent <mark class="fx">writes each message for one client at the moment it is sent, from the template, what is known about the client, the tags and the memory</mark>.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner says what he prefers in his own words</mark>, whatever it is, and the agent follows it in every message.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner can ask the agent to write or rewrite a template and tell it the tone he wants</mark>.</td><td class="n">No</td></tr>
 <tr><td>Before a change goes live, the owner sees 3 real samples, exactly as clients would get them.</td><td class="n">No</td></tr>
-<tr><td>The message offers times that are truly open right now, and avoids holidays and closed days.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The message offers times that are truly open right now</mark>, and avoids holidays and closed days.</td><td class="n">No</td></tr>
 <tr><td>When several pets in one household are due close together, one message names them all.</td><td class="n">No</td></tr>
 </tbody></table>
 <div class="lbl">In Nick's shop</div><p class="exm">A client tagged "evenings only" gets a real open evening slot. A dog with a medical condition: the message mentions a groomer with experience. Nick says "never offer a discount in the first message"; the agent always follows it.</p>
@@ -145,11 +145,11 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 <tr><td>Workflow's "how often" limit, set by the owner. It counts only texts sent by Workflow itself.</td><td class="y">Yes</td></tr>
 <tr><td>One place in the interface for rules that cover every Autopilot: the hours messages may go out, and the most contacts per client in a period.</td><td class="n">No</td></tr>
 <tr><td>These rules are enforced, and they count every text and email from every system, not only Autopilots. A message outside the hours waits until the next morning. Answers to client questions are counted separately.</td><td class="n">No</td></tr>
-<tr><td>The owner can tell the agent any rule in his own words, about anything: who to contact or not, when, what to say or never say, which channel. A rule the interface has no setting for still works.</td><td class="n">No</td></tr>
-<tr><td>A rule can cover everything, one Autopilot, or one kind of client.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The owner can tell the agent any rule in his own words, about anything: who to contact or not, when, what to say or never say, which channel. A rule the interface has no setting for still works.</mark></td><td class="n">No</td></tr>
+<tr><td><mark class="fx">A rule can cover everything, one Autopilot, or one kind of client.</mark></td><td class="n">No</td></tr>
 <tr><td>The agent repeats the rule back as it understood it. Once the owner confirms, the agent follows it every time it sorts clients, writes a message or answers a client.</td><td class="n">No</td></tr>
 <tr><td>Each automatic message the shop already has is marked one of three ways: taken over by the agent, left as it is, or left but counted toward the contact limit.</td><td class="n">No</td></tr>
-<tr><td>The AI recommends new rules on its own, for everything or for one Autopilot. A recommended rule works only after the owner accepts it.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The AI recommends new rules on its own</mark>, for everything or for one Autopilot. A recommended rule works only after the owner accepts it.</td><td class="n">No</td></tr>
 </tbody></table>
 <div class="lbl">In Nick's shop</div><p class="exm">"Never mention price in a win-back message", "while Dana is on leave, do not contact her clients", "no reminders in the week before Christmas": the agent repeats each one back and then keeps to it. The AI recommends "no messages on Sundays: almost nobody answers"; Nick accepts.</p>
 <div class="oq"><b>Open questions</b><ul><li>Which wins when a shop-wide rule and a rule for one Autopilot disagree.</li><li>Where the owner sees and deletes the rules he has said in his own words.</li></ul></div>
@@ -157,11 +157,11 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f6"><h3><span class="num">6</span><span>Which channel</span></h3><p class="what">For the same thing, which way to contact the client first, and which to try next.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>Each Autopilot has a fixed order, the same for every client: text, wait, then email. The owner can change it.</td><td class="y">Yes</td></tr>
+<tr><td>Each Autopilot has a <mark class="fx">fixed order</mark>, the same for every client: text, wait, then email. <mark class="fx">The owner can change it</mark>.</td><td class="y">Yes</td></tr>
 <tr><td>A client who opted out of texts or emails no longer gets that kind.</td><td class="y">Yes</td></tr>
-<tr><td>A client who can only be reached by email always gets email, and is moved to text once text becomes possible.</td><td class="n">No</td></tr>
-<tr><td>The order is not the same for everyone: the agent picks the channel from what it knows about each client, such as tags and where the client answered before.</td><td class="n">No</td></tr>
-<tr><td>What a client said about how to reach them, in any conversation, is remembered and comes before every other setting.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">A client who can only be reached by email always gets email</mark>, and <mark class="fx">is moved to text once text becomes possible.</mark></td><td class="n">No</td></tr>
+<tr><td>The order is not the same for everyone: <mark class="fx">the agent picks the channel from what it knows about each client, such as tags and where the client answered before.</mark></td><td class="n">No</td></tr>
+<tr><td><mark class="fx">What a client said about how to reach them, in any conversation, is remembered and comes before every other setting</mark>.</td><td class="n">No</td></tr>
 <tr><td>If the client answers or books in the meantime, the next channel is not used.</td><td class="n">No</td></tr>
 <tr><td>The AI recommends changes to the channel order from results; the owner decides.</td><td class="n">No</td></tr>
 <tr><td>Phone calls can be added as a channel. The document only says the pilot has no AI outbound calls.</td><td class="n">No</td></tr>
@@ -172,14 +172,14 @@ table.why td:first-child{font-weight:600;color:#1f2430;width:15%}
 </div></div>
 <div class="pt" id="f7"><h3><span class="num">7</span><span>When a client replies</span></h3><p class="what">When a client replies, the AI carries on: answers questions, books, reschedules or adds a service. It hands over to staff only when it cannot handle it.</p><div class="body">
 <table class="ft"><thead><tr><th>Product feature</th><th>Exists today</th></tr></thead><tbody>
-<tr><td>Replies arrive in the shop's inbox, where staff answer and make the booking.</td><td class="y">Yes</td></tr>
+<tr><td><mark class="fx">Replies arrive in the shop's inbox, where staff answer</mark> and make the booking.</td><td class="y">Yes</td></tr>
 <tr><td>The system sees the reply and cancels the next steps of that Autopilot. Once the client books, from anywhere, every other reminder planned for them stops.</td><td class="n">No</td></tr>
-<tr><td>The AI answers in its own words, from what it knows about the shop and this client.</td><td class="n">No</td></tr>
-<tr><td>The AI uses the client's tags in the conversation: it does not ask what it already knows.</td><td class="n">No</td></tr>
-<tr><td>Over several messages the AI finishes the job itself: finds times that are truly open, books, reschedules, adds a service.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The AI answers in its own words, from what it knows about the shop and this client.</mark></td><td class="n">No</td></tr>
+<tr><td><mark class="fx">The AI uses the client's tags in the conversation: it does not ask what it already knows</mark>.</td><td class="n">No</td></tr>
+<tr><td>Over several messages <mark class="fx">the AI finishes the job itself: finds times that are truly open, books, reschedules, adds a service.</mark></td><td class="n">No</td></tr>
 <tr><td>What the client says in the conversation becomes new tags.</td><td class="n">No</td></tr>
 <tr><td>The owner's rules (part 5) also apply to what the AI says.</td><td class="n">No</td></tr>
-<tr><td>Complaints and anything the AI cannot handle go to staff, with the whole conversation and which Autopilot and message the client answered. Staff are notified.</td><td class="n">No</td></tr>
+<tr><td><mark class="fx">Complaints and anything the AI cannot handle go to staff, with the whole conversation</mark> and which Autopilot and message the client answered. Staff are notified.</td><td class="n">No</td></tr>
 </tbody></table>
 <div class="lbl">In Nick's shop</div><p class="exm">A client replies "Can Thursday work?". The AI finds what is truly open on Thursday, offers two times, and books the one she picks. The follow-up planned for next week is cancelled.</p>
 <div class="oq"><b>Open questions</b><ul><li>Which AI carries on: AI Receptionist, or Growth Agent itself.</li><li>A client replies at night: answer at once, or wait until morning.</li><li>Exactly what goes to a person.</li></ul></div>
